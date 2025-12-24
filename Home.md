@@ -54,13 +54,23 @@ pub struct User {
 
 ```toml
 [dependencies]
-entity-derive = "0.1"
-uuid = { version = "1", features = ["v7"] }
+entity-derive = { version = "0.2", features = ["postgres"] }
+uuid = { version = "1", features = ["v4", "v7"] }
 chrono = { version = "0.4", features = ["serde"] }
 serde = { version = "1", features = ["derive"] }
 async-trait = "0.1"
 sqlx = { version = "0.8", features = ["runtime-tokio", "postgres"] }
 ```
+
+### Available Features
+
+| Feature | Description |
+|---------|-------------|
+| `postgres` | PostgreSQL support via sqlx (stable) |
+| `clickhouse` | ClickHouse support (planned) |
+| `mongodb` | MongoDB support (planned) |
+| `api` | OpenAPI schema generation via utoipa |
+| `validate` | Validation derives via validator |
 
 ## Learn More
 
