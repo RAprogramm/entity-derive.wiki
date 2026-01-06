@@ -1,114 +1,42 @@
-# entity-derive
+<div align="center">
 
-> One macro to rule them all
+# 🌐 entity-derive
 
-**entity-derive** is a Rust procedural macro that generates complete domain layer boilerplate from a single entity definition — DTOs, repositories, mappers, SQL, events, hooks, and CQRS commands.
+**Select Language / Выберите язык / 언어 선택**
 
-## Why entity-derive?
+[![English](https://img.shields.io/badge/🇬🇧_English-blue?style=for-the-badge)](Home-en)
+[![Русский](https://img.shields.io/badge/🇷🇺_Русский-red?style=for-the-badge)](Home-ru)
+[![한국어](https://img.shields.io/badge/🇰🇷_한국어-white?style=for-the-badge)](Home-ko)
 
-| Problem | Solution |
-|---------|----------|
-| 200+ lines of boilerplate per entity | ~15 lines with attributes |
-| Manual DTO synchronization | Automatic type-safe generation |
-| Sensitive data leaks | `#[field(skip)]` guarantees exclusion |
-| Partial update complexity | Auto-wrapping in `Option<T>` |
-| SQL binding errors | Always synchronized |
-| Manual audit logging | `#[entity(events)]` generates events |
-| Scattered validation logic | `#[entity(hooks)]` centralizes lifecycle |
-| Generic CRUD naming | `#[command(...)]` for domain language |
+---
 
-## Quick Example
+> **One macro to rule them all**
+>
+> *Один макрос, чтобы править всеми*
+>
+> *하나의 매크로로 모든 것을 지배하다*
 
-```rust
-use entity_derive::Entity;
+</div>
 
-#[derive(Entity)]
-#[entity(table = "users", schema = "core", hooks, events)]
-#[command(Register)]
-#[command(Deactivate, requires_id)]
-pub struct User {
-    #[id]
-    pub id: Uuid,
+---
 
-    #[field(create, update, response)]
-    #[filter]
-    pub name: String,
+## Quick Links / Быстрые ссылки / 빠른 링크
 
-    #[field(create, response)]
-    #[filter(like)]
-    pub email: String,
+| English | Русский | 한국어 |
+|---------|---------|--------|
+| [Attributes](Attributes-en) | [Атрибуты](Attributes-ru) | [속성](Attributes-ko) |
+| [Events](Events-en) | [События](Events-ru) | [이벤트](Events-ko) |
+| [Hooks](Hooks-en) | [Хуки](Hooks-ru) | [훅](Hooks-ko) |
+| [Commands](Commands-en) | [Команды](Commands-ru) | [커맨드](Commands-ko) |
+| [Filtering](Filtering-en) | [Фильтрация](Filtering-ru) | [필터링](Filtering-ko) |
+| [Relations](Relations-en) | [Связи](Relations-ru) | [관계](Relations-ko) |
 
-    #[field(skip)]
-    pub password_hash: String,
+---
 
-    #[field(response)]
-    #[auto]
-    #[filter(range)]
-    pub created_at: DateTime<Utc>,
-}
-```
+<div align="center">
 
-**Generated:**
-- `CreateUserRequest` — DTO for POST requests
-- `UpdateUserRequest` — DTO for PATCH (all fields optional)
-- `UserResponse` — DTO for API responses (no sensitive data)
-- `UserRow` — Database row mapping
-- `InsertableUser` — For INSERT operations
-- `UserRepository` — Async CRUD trait
-- `impl UserRepository for PgPool` — SQL implementation
-- `UserQuery` — Type-safe filtering struct
-- `UserEvent` — `Created`, `Updated`, `Deleted` events
-- `UserHooks` — Lifecycle hooks trait
-- `RegisterUser`, `DeactivateUser` — Command structs
-- `UserCommand` — Command enum
-- `UserCommandHandler` — Async command handler trait
-- 6+ `From` implementations — Type conversions
+[![Crates.io](https://img.shields.io/crates/v/entity-derive.svg?style=flat-square)](https://crates.io/crates/entity-derive)
+[![Documentation](https://img.shields.io/docsrs/entity-derive?style=flat-square)](https://docs.rs/entity-derive)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](https://github.com/RAprogramm/entity-derive/blob/main/LICENSES/MIT.txt)
 
-## Installation
-
-```toml
-[dependencies]
-entity-derive = { version = "0.3", features = ["postgres"] }
-uuid = { version = "1", features = ["v4", "v7"] }
-chrono = { version = "0.4", features = ["serde"] }
-serde = { version = "1", features = ["derive"] }
-async-trait = "0.1"
-sqlx = { version = "0.8", features = ["runtime-tokio", "postgres"] }
-```
-
-### Available Features
-
-| Feature | Description |
-|---------|-------------|
-| `postgres` | PostgreSQL support via sqlx (stable) |
-| `clickhouse` | ClickHouse support (planned) |
-| `mongodb` | MongoDB support (planned) |
-| `api` | OpenAPI schema generation via utoipa |
-| `validate` | Validation derives via validator |
-
-## Learn More
-
-**Getting Started**
-- [[Attributes]] — Complete attribute reference
-- [[Examples]] — Real-world use cases
-
-**Features**
-- [[Filtering]] — Type-safe query filtering
-- [[Relations]] — `belongs_to` and `has_many`
-- [[Events]] — Lifecycle events for audit logging
-- [[Hooks]] — Before/after lifecycle hooks
-- [[Commands]] — CQRS command pattern
-
-**Advanced**
-- [[Custom SQL]] — When you need complex queries
-- [[Web Frameworks]] — Integration with Axum & Actix
-- [[Best Practices]] — Tips for production use
-
-## Requirements
-
-- Rust 1.75+ (MSRV)
-- PostgreSQL (via sqlx)
-
-## License
-
-[MIT License](https://github.com/RAprogramm/entity-derive/blob/main/LICENSES/MIT.txt)
+</div>
