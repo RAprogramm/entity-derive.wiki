@@ -1,79 +1,77 @@
-### Language / Язык / 언어
+## 🌐 Language
 
-[![EN](https://img.shields.io/badge/EN-blue?style=flat-square)](https://github.com/RAprogramm/entity-derive/wiki/Home-en) [![RU](https://img.shields.io/badge/RU-gray?style=flat-square)](https://github.com/RAprogramm/entity-derive/wiki/Home-ru) [![KO](https://img.shields.io/badge/KO-gray?style=flat-square)](https://github.com/RAprogramm/entity-derive/wiki/Home-ko)
+[🇬🇧 English](https://github.com/RAprogramm/entity-derive/wiki/Home-en) | [🇷🇺 Русский](https://github.com/RAprogramm/entity-derive/wiki/Home-ru) | [🇰🇷 한국어](https://github.com/RAprogramm/entity-derive/wiki/Home-ko)
 
 ---
 
-### English
+## 🇬🇧 English
 
-**[[Home-en|Home]]**
+**[Home](https://github.com/RAprogramm/entity-derive/wiki/Home-en)**
 
 **Getting Started**
-- [[Attributes-en|Attributes]]
-- [[Examples-en|Examples]]
+- [Attributes](https://github.com/RAprogramm/entity-derive/wiki/Attributes-en)
+- [Examples](https://github.com/RAprogramm/entity-derive/wiki/Examples-en)
 
 **Features**
-- [[Filtering-en|Filtering]]
-- [[Relations-en|Relations]]
-- [[Events-en|Events]]
-- [[Hooks-en|Hooks]]
-- [[Commands-en|Commands]]
+- [Filtering](https://github.com/RAprogramm/entity-derive/wiki/Filtering-en)
+- [Relations](https://github.com/RAprogramm/entity-derive/wiki/Relations-en)
+- [Events](https://github.com/RAprogramm/entity-derive/wiki/Events-en)
+- [Hooks](https://github.com/RAprogramm/entity-derive/wiki/Hooks-en)
+- [Commands](https://github.com/RAprogramm/entity-derive/wiki/Commands-en)
 
 **Advanced**
-- [[Custom-SQL-en|Custom SQL]]
-- [[Web-Frameworks-en|Web Frameworks]]
-- [[Best-Practices-en|Best Practices]]
+- [Custom SQL](https://github.com/RAprogramm/entity-derive/wiki/Custom-SQL-en)
+- [Web Frameworks](https://github.com/RAprogramm/entity-derive/wiki/Web-Frameworks-en)
+- [Best Practices](https://github.com/RAprogramm/entity-derive/wiki/Best-Practices-en)
 
 ---
 
-### Русский
+## 🇷🇺 Русский
 
-**[[Home-ru|Главная]]**
+**[Главная](https://github.com/RAprogramm/entity-derive/wiki/Home-ru)**
 
 **Начало работы**
-- [[Attributes-ru|Атрибуты]]
-- [[Examples-ru|Примеры]]
+- [Атрибуты](https://github.com/RAprogramm/entity-derive/wiki/Attributes-ru)
+- [Примеры](https://github.com/RAprogramm/entity-derive/wiki/Examples-ru)
 
 **Возможности**
-- [[Filtering-ru|Фильтрация]]
-- [[Relations-ru|Связи]]
-- [[Events-ru|События]]
-- [[Hooks-ru|Хуки]]
-- [[Commands-ru|Команды]]
+- [Фильтрация](https://github.com/RAprogramm/entity-derive/wiki/Filtering-ru)
+- [Связи](https://github.com/RAprogramm/entity-derive/wiki/Relations-ru)
+- [События](https://github.com/RAprogramm/entity-derive/wiki/Events-ru)
+- [Хуки](https://github.com/RAprogramm/entity-derive/wiki/Hooks-ru)
+- [Команды](https://github.com/RAprogramm/entity-derive/wiki/Commands-ru)
 
 **Продвинутое**
-- [[Custom-SQL-ru|Кастомный SQL]]
-- [[Web-Frameworks-ru|Веб-фреймворки]]
-- [[Best-Practices-ru|Лучшие практики]]
+- [Кастомный SQL](https://github.com/RAprogramm/entity-derive/wiki/Custom-SQL-ru)
+- [Веб-фреймворки](https://github.com/RAprogramm/entity-derive/wiki/Web-Frameworks-ru)
+- [Лучшие практики](https://github.com/RAprogramm/entity-derive/wiki/Best-Practices-ru)
 
 ---
 
-### 한국어
+## 🇰🇷 한국어
 
-**[[Home-ko|홈]]**
+**[홈](https://github.com/RAprogramm/entity-derive/wiki/Home-ko)**
 
 **시작하기**
-- [[Attributes-ko|속성]]
-- [[Examples-ko|예제]]
+- [속성](https://github.com/RAprogramm/entity-derive/wiki/Attributes-ko)
+- [예제](https://github.com/RAprogramm/entity-derive/wiki/Examples-ko)
 
 **기능**
-- [[Filtering-ko|필터링]]
-- [[Relations-ko|관계]]
-- [[Events-ko|이벤트]]
-- [[Hooks-ko|훅]]
-- [[Commands-ko|커맨드]]
+- [필터링](https://github.com/RAprogramm/entity-derive/wiki/Filtering-ko)
+- [관계](https://github.com/RAprogramm/entity-derive/wiki/Relations-ko)
+- [이벤트](https://github.com/RAprogramm/entity-derive/wiki/Events-ko)
+- [훅](https://github.com/RAprogramm/entity-derive/wiki/Hooks-ko)
+- [커맨드](https://github.com/RAprogramm/entity-derive/wiki/Commands-ko)
 
 **고급**
-- [[Custom-SQL-ko|커스텀 SQL]]
-- [[Web-Frameworks-ko|웹 프레임워크]]
-- [[Best-Practices-ko|모범 사례]]
+- [커스텀 SQL](https://github.com/RAprogramm/entity-derive/wiki/Custom-SQL-ko)
+- [웹 프레임워크](https://github.com/RAprogramm/entity-derive/wiki/Web-Frameworks-ko)
+- [모범 사례](https://github.com/RAprogramm/entity-derive/wiki/Best-Practices-ko)
 
 ---
 
-**Reference**
+## 📚 Reference
+
 - [API Docs](https://docs.rs/entity-derive)
 - [Crates.io](https://crates.io/crates/entity-derive)
-
----
-
-[GitHub](https://github.com/RAprogramm/entity-derive)
+- [GitHub](https://github.com/RAprogramm/entity-derive)
