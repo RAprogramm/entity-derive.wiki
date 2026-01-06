@@ -16,6 +16,7 @@
 - [Filtering](https://github.com/RAprogramm/entity-derive/wiki/Filtering-en)
 - [Relations](https://github.com/RAprogramm/entity-derive/wiki/Relations-en)
 - [Events](https://github.com/RAprogramm/entity-derive/wiki/Events-en)
+- [Streams](https://github.com/RAprogramm/entity-derive/wiki/Streams-en)
 - [Hooks](https://github.com/RAprogramm/entity-derive/wiki/Hooks-en)
 - [Commands](https://github.com/RAprogramm/entity-derive/wiki/Commands-en)
 
@@ -38,6 +39,7 @@
 - [Фильтрация](https://github.com/RAprogramm/entity-derive/wiki/Filtering-ru)
 - [Связи](https://github.com/RAprogramm/entity-derive/wiki/Relations-ru)
 - [События](https://github.com/RAprogramm/entity-derive/wiki/Events-ru)
+- [Потоки](https://github.com/RAprogramm/entity-derive/wiki/Streams-ru)
 - [Хуки](https://github.com/RAprogramm/entity-derive/wiki/Hooks-ru)
 - [Команды](https://github.com/RAprogramm/entity-derive/wiki/Commands-ru)
 
@@ -60,6 +62,7 @@
 - [필터링](https://github.com/RAprogramm/entity-derive/wiki/Filtering-ko)
 - [관계](https://github.com/RAprogramm/entity-derive/wiki/Relations-ko)
 - [이벤트](https://github.com/RAprogramm/entity-derive/wiki/Events-ko)
+- [스트림](https://github.com/RAprogramm/entity-derive/wiki/Streams-ko)
 - [훅](https://github.com/RAprogramm/entity-derive/wiki/Hooks-ko)
 - [커맨드](https://github.com/RAprogramm/entity-derive/wiki/Commands-ko)
 
@@ -82,6 +85,7 @@
 - [Filtrado](https://github.com/RAprogramm/entity-derive/wiki/Filtering-es)
 - [Relaciones](https://github.com/RAprogramm/entity-derive/wiki/Relations-es)
 - [Eventos](https://github.com/RAprogramm/entity-derive/wiki/Events-es)
+- [Streams](https://github.com/RAprogramm/entity-derive/wiki/Streams-es)
 - [Hooks](https://github.com/RAprogramm/entity-derive/wiki/Hooks-es)
 - [Comandos](https://github.com/RAprogramm/entity-derive/wiki/Commands-es)
 
@@ -104,6 +108,7 @@
 - [过滤](https://github.com/RAprogramm/entity-derive/wiki/Filtering-zh)
 - [关系](https://github.com/RAprogramm/entity-derive/wiki/Relations-zh)
 - [事件](https://github.com/RAprogramm/entity-derive/wiki/Events-zh)
+- [流](https://github.com/RAprogramm/entity-derive/wiki/Streams-zh)
 - [钩子](https://github.com/RAprogramm/entity-derive/wiki/Hooks-zh)
 - [命令](https://github.com/RAprogramm/entity-derive/wiki/Commands-zh)
 
