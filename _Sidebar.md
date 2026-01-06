@@ -1,6 +1,6 @@
 ## 🌐 Language
 
-[🇬🇧 English](https://github.com/RAprogramm/entity-derive/wiki/Home-en) | [🇷🇺 Русский](https://github.com/RAprogramm/entity-derive/wiki/Home-ru) | [🇰🇷 한국어](https://github.com/RAprogramm/entity-derive/wiki/Home-ko)
+[🇬🇧 English](https://github.com/RAprogramm/entity-derive/wiki/Home-en) | [🇷🇺 Русский](https://github.com/RAprogramm/entity-derive/wiki/Home-ru) | [🇰🇷 한국어](https://github.com/RAprogramm/entity-derive/wiki/Home-ko) | [🇪🇸 Español](https://github.com/RAprogramm/entity-derive/wiki/Home-es) | [🇨🇳 中文](https://github.com/RAprogramm/entity-derive/wiki/Home-zh)
 
 ---
 
@@ -67,6 +67,50 @@
 - [커스텀 SQL](https://github.com/RAprogramm/entity-derive/wiki/Custom-SQL-ko)
 - [웹 프레임워크](https://github.com/RAprogramm/entity-derive/wiki/Web-Frameworks-ko)
 - [모범 사례](https://github.com/RAprogramm/entity-derive/wiki/Best-Practices-ko)
+
+---
+
+## 🇪🇸 Español
+
+**[Inicio](https://github.com/RAprogramm/entity-derive/wiki/Home-es)**
+
+**Comenzando**
+- [Atributos](https://github.com/RAprogramm/entity-derive/wiki/Attributes-es)
+- [Ejemplos](https://github.com/RAprogramm/entity-derive/wiki/Examples-es)
+
+**Características**
+- [Filtrado](https://github.com/RAprogramm/entity-derive/wiki/Filtering-es)
+- [Relaciones](https://github.com/RAprogramm/entity-derive/wiki/Relations-es)
+- [Eventos](https://github.com/RAprogramm/entity-derive/wiki/Events-es)
+- [Hooks](https://github.com/RAprogramm/entity-derive/wiki/Hooks-es)
+- [Comandos](https://github.com/RAprogramm/entity-derive/wiki/Commands-es)
+
+**Avanzado**
+- [SQL Personalizado](https://github.com/RAprogramm/entity-derive/wiki/Custom-SQL-es)
+- [Frameworks Web](https://github.com/RAprogramm/entity-derive/wiki/Web-Frameworks-es)
+- [Mejores Prácticas](https://github.com/RAprogramm/entity-derive/wiki/Best-Practices-es)
+
+---
+
+## 🇨🇳 中文
+
+**[首页](https://github.com/RAprogramm/entity-derive/wiki/Home-zh)**
+
+**入门**
+- [属性](https://github.com/RAprogramm/entity-derive/wiki/Attributes-zh)
+- [案例](https://github.com/RAprogramm/entity-derive/wiki/Examples-zh)
+
+**功能**
+- [过滤](https://github.com/RAprogramm/entity-derive/wiki/Filtering-zh)
+- [关系](https://github.com/RAprogramm/entity-derive/wiki/Relations-zh)
+- [事件](https://github.com/RAprogramm/entity-derive/wiki/Events-zh)
+- [钩子](https://github.com/RAprogramm/entity-derive/wiki/Hooks-zh)
+- [命令](https://github.com/RAprogramm/entity-derive/wiki/Commands-zh)
+
+**高级**
+- [自定义SQL](https://github.com/RAprogramm/entity-derive/wiki/Custom-SQL-zh)
+- [Web框架](https://github.com/RAprogramm/entity-derive/wiki/Web-Frameworks-zh)
+- [最佳实践](https://github.com/RAprogramm/entity-derive/wiki/Best-Practices-zh)
 
 ---
 

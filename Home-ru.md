@@ -5,35 +5,42 @@
 > Один макрос, чтобы править всеми
 
 [![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Home-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-red?style=for-the-badge)](#)
+[![Русский](https://img.shields.io/badge/🇷🇺_Русский-blue?style=for-the-badge)](#)
 [![한국어](https://img.shields.io/badge/🇰🇷_한국어-gray?style=for-the-badge)](Home-ko)
+[![Español](https://img.shields.io/badge/🇪🇸_Español-gray?style=for-the-badge)](Home-es)
+[![中文](https://img.shields.io/badge/🇨🇳_中文-gray?style=for-the-badge)](Home-zh)
 
 </div>
 
 ---
 
-**entity-derive** — процедурный макрос Rust, который генерирует полный слой домена из одного определения сущности: DTO, репозитории, мапперы, SQL, события, хуки и CQRS-команды.
+## Что это?
 
-## Зачем entity-derive?
+**entity-derive** — процедурный макрос Rust, который генерирует полноценный доменный слой из одного определения сущности. Не просто CRUD — архитектурный фреймворк с событиями, хуками, командами и типобезопасной фильтрацией.
 
-| Проблема | Решение |
-|----------|---------|
-| 200+ строк шаблонного кода на сущность | ~15 строк с атрибутами |
-| Ручная синхронизация DTO | Автоматическая типобезопасная генерация |
-| Утечка конфиденциальных данных | `#[field(skip)]` гарантирует исключение |
-| Сложность частичных обновлений | Автоматическая обёртка в `Option<T>` |
-| Ошибки в SQL-биндингах | Всегда синхронизированы |
-| Ручное ведение журнала аудита | `#[entity(events)]` генерирует события |
-| Разбросанная логика валидации | `#[entity(hooks)]` централизует жизненный цикл |
-| Универсальные CRUD-имена | `#[command(...)]` для доменного языка |
+---
 
-## Быстрый пример
+## Проблема
+
+Типичный Rust backend на ~10 сущностей — это:
+
+| Компонент | Строк кода | Проблемы |
+|-----------|------------|----------|
+| DTO (Create, Update, Response) | ~60 на сущность | Ручная синхронизация, забытые поля |
+| Repository trait + impl | ~150 на сущность | SQL-ошибки в runtime, copy-paste |
+| Маппинг Entity ↔ DTO | ~40 на сущность | Утечки данных (`password_hash` в Response) |
+| Валидация и хуки | Разбросаны по сервисам | Дублирование, нет единого места |
+| События/аудит | Отсутствуют или adhoc | Нет истории изменений |
+
+**Итого: ~2500 строк boilerplate** для 10 сущностей. И каждое изменение схемы — ручная правка в 5+ местах.
+
+---
+
+## Решение
 
 ```rust
-use entity_derive::Entity;
-
 #[derive(Entity)]
-#[entity(table = "users", schema = "core", hooks, events)]
+#[entity(table = "users", events, hooks, commands)]
 #[command(Register)]
 #[command(Deactivate, requires_id)]
 pub struct User {
@@ -41,65 +48,372 @@ pub struct User {
     pub id: Uuid,
 
     #[field(create, update, response)]
-    #[filter]
-    pub name: String,
-
-    #[field(create, response)]
     #[filter(like)]
     pub email: String,
 
-    #[field(skip)]
+    #[field(skip)]  // Никогда не утечёт в API
     pub password_hash: String,
 
-    #[field(response)]
     #[auto]
-    #[filter(range)]
+    #[field(response)]
     pub created_at: DateTime<Utc>,
 }
 ```
 
-**Генерируется:**
-- `CreateUserRequest` — DTO для POST-запросов
-- `UpdateUserRequest` — DTO для PATCH (все поля опциональны)
-- `UserResponse` — DTO для API-ответов (без конфиденциальных данных)
-- `UserRepository` — Асинхронный CRUD-трейт + SQL-реализация
-- `UserQuery` — Типобезопасная структура фильтрации
-- `UserEvent` — События `Created`, `Updated`, `Deleted`
-- `UserHooks` — Трейт хуков жизненного цикла
-- `UserCommand` — CQRS-перечисление команд
-- `UserCommandHandler` — Асинхронный трейт обработчика команд
+**15 строк → полный доменный слой:**
+- `CreateUserRequest`, `UpdateUserRequest`, `UserResponse`
+- `UserRepository` с типобезопасным SQL
+- `UserEvent::Created`, `Updated`, `Deleted`
+- `UserHooks` для бизнес-логики
+- `RegisterUser`, `DeactivateUser` команды
+- `UserQuery` для фильтрации
 
-## Установка
+---
 
-```toml
-[dependencies]
-entity-derive = { version = "0.3", features = ["postgres"] }
-uuid = { version = "1", features = ["v4", "v7"] }
-chrono = { version = "0.4", features = ["serde"] }
-serde = { version = "1", features = ["derive"] }
-async-trait = "0.1"
-sqlx = { version = "0.8", features = ["runtime-tokio", "postgres"] }
+## Просто для начинающих
+
+**Минимальный пример — 10 строк:**
+
+```rust
+#[derive(Entity)]
+#[entity(table = "posts")]
+pub struct Post {
+    #[id]
+    pub id: Uuid,
+
+    #[field(create, update, response)]
+    pub title: String,
+
+    #[field(create, update, response)]
+    pub content: String,
+}
 ```
+
+**Готово.** У тебя есть:
+- `CreatePostRequest`, `UpdatePostRequest`, `PostResponse`
+- `PostRepository` с `create()`, `find_by_id()`, `update()`, `delete()`, `list()`
+- Типобезопасный SQL для PostgreSQL
+- Всё работает из коробки
+
+**Никакой магии.** Открой `cargo expand` — увидишь ровно тот код, который написал бы сам. Только без ошибок и за секунды.
+
+---
+
+## Почему события?
+
+**Проблема:** В CRUD-приложениях нет истории. Кто изменил запись? Когда? Что было до этого? Аудит требует отдельной инфраструктуры и дисциплины.
+
+**Решение:** `#[entity(events)]` генерирует типизированные события:
+
+```rust
+pub enum UserEvent {
+    Created(User),
+    Updated { id: Uuid, changes: UpdateUserRequest },
+    Deleted(Uuid),
+}
+```
+
+**Что это даёт:**
+- **Аудит из коробки** — подпишись на события, сохраняй в лог
+- **Event Sourcing** — можно восстановить состояние из истории событий
+- **Интеграции** — Kafka, WebSocket уведомления, инвалидация кэша
+- **Отладка** — полная история изменений каждой сущности
+
+---
+
+## Почему хуки?
+
+**Проблема:** Бизнес-логика размазана. Валидация email — в контроллере. Хэширование пароля — в сервисе. Отправка письма — в отдельном воркере. Где искать логику создания пользователя?
+
+**Решение:** `#[entity(hooks)]` централизует lifecycle:
+
+```rust
+impl UserHooks for MyHooks {
+    async fn before_create(&self, dto: &mut CreateUserRequest) -> Result<(), Error> {
+        dto.email = dto.email.to_lowercase();  // Нормализация
+        validate_email(&dto.email)?;            // Валидация
+        Ok(())
+    }
+
+    async fn after_create(&self, user: &User) -> Result<(), Error> {
+        self.mailer.send_welcome(user).await?;  // Бизнес-действие
+        Ok(())
+    }
+}
+```
+
+**Что это даёт:**
+- **Единое место** — вся логика сущности рядом с определением
+- **Предсказуемость** — ясно когда что выполняется
+- **Тестируемость** — хуки можно мокать и тестировать изолированно
+- **Композиция** — разные реализации для разных контекстов
+
+---
+
+## Почему команды?
+
+**Проблема:** REST API скрывает намерение. `POST /users` — это регистрация? Создание админом? Импорт из CSV? `PATCH /users/123` — деактивация? Смена email? Бан?
+
+**Решение:** `#[command(...)]` выражает бизнес-домен:
+
+```rust
+#[command(Register)]           // Самостоятельная регистрация
+#[command(Invite)]             // Приглашение админом
+#[command(Deactivate, requires_id)]  // Деактивация аккаунта
+#[command(Ban, requires_id)]   // Бан за нарушения
+```
+
+**Сравни:**
+```rust
+// CRUD (что происходит?)
+pool.update(user_id, UpdateUserRequest { active: Some(false), ..default() }).await?;
+
+// Команды (ясное намерение)
+handler.handle(DeactivateUser { id: user_id }).await?;
+```
+
+**Что это даёт:**
+- **Самодокументируемый API** — названия команд = бизнес-словарь
+- **Разная логика** — `Deactivate` и `Ban` могут иметь разные side-effects
+- **CQRS готовность** — команды легко маршрутизировать, логировать, ретраить
+- **Типобезопасность** — компилятор проверяет что команда существует
+
+---
+
+## Почему типобезопасная фильтрация?
+
+**Проблема:** Строковые query params — источник runtime-ошибок:
+```
+GET /users?stauts=active  // Опечатка — молча игнорируется
+GET /users?created_at=tomorrow  // Невалидная дата — panic в runtime
+```
+
+**Решение:** `#[filter]` генерирует типизированную структуру:
+
+```rust
+let query = UserQuery {
+    email: Some("@company.com".into()),  // ILIKE '%@company.com%'
+    created_at_min: Some(week_ago),       // >= week_ago
+    created_at_max: Some(now),            // <= now
+    ..Default::default()
+};
+
+let users = pool.list_filtered(&query, 100, 0).await?;
+```
+
+**Что это даёт:**
+- **Compile-time проверка** — опечатка в имени поля = ошибка компиляции
+- **Типобезопасность** — `DateTime` нельзя сравнить со `String`
+- **Автодополнение** — IDE подсказывает доступные фильтры
+- **SQL-injection защита** — параметры биндятся, не конкатенируются
+
+---
+
+## Прозрачность
+
+Макрос не прячет логику. Всё что генерируется — это обычный Rust-код который ты можешь:
+
+- **Прочитать** — `cargo expand` показывает весь сгенерированный код
+- **Понять** — никаких runtime-рефлексий, только структуры и трейты
+- **Переопределить** — `sql = "trait"` и пиши свой SQL
+- **Отладить** — ошибки компилятора указывают на твой код, не на внутренности макроса
+
+```rust
+// Хочешь понять что генерируется?
+cargo expand --lib | grep -A 50 "impl UserRepository"
+```
+
+**Zero magic.** Если макрос сломается — ты всегда можешь написать код руками. Он не создаёт lock-in.
+
+---
+
+## Вся мощь Rust
+
+### Compile-time гарантии
+
+```rust
+#[field(skip)]
+pub password_hash: String,
+```
+
+Это не runtime-проверка "не сериализуй это поле". Это **физическое отсутствие** поля в структуре `UserResponse`. Невозможно случайно вернуть — поля просто нет.
+
+### Zero-cost abstractions
+
+Сгенерированный код — это:
+- Обычные `struct` без Box/dyn
+- Прямые вызовы sqlx без промежуточных слоёв
+- `#[inline]` на горячих путях
+- Никаких аллокаций сверх необходимого
+
+**Benchmark:** сгенерированный репозиторий работает с той же скоростью, что и написанный вручную. Потому что это и есть тот же код.
+
+### Async из коробки
+
+```rust
+// Всё async, всё Send + Sync
+let user = pool.find_by_id(id).await?;
+let users = pool.list(100, 0).await?;
+```
+
+Полная совместимость с tokio, async-std, любым async runtime.
+
+### Строгая типизация
+
+```rust
+// Ошибка компиляции: нет такого поля
+let query = UserQuery { naem: "test".into(), ..default() };
+                        ^^^^ unknown field
+
+// Ошибка компиляции: неверный тип
+let query = UserQuery { created_at_min: "yesterday".into(), ..default() };
+                                        ^^^^^^^^^^^^ expected DateTime<Utc>
+```
+
+Если код скомпилировался — он работает правильно.
+
+---
+
+## Профессиональная архитектура
+
+### Clean Architecture готовность
+
+```
+Domain Layer (entity-derive)
+├── Entities — #[derive(Entity)]
+├── DTOs — CreateRequest, UpdateRequest, Response
+├── Repository Trait — абстракция хранилища
+├── Events — доменные события
+├── Commands — бизнес-операции
+└── Hooks — lifecycle логика
+
+Infrastructure Layer (твой код)
+├── Repository Impl — PgPool автоматически или свой
+├── Event Handlers — подписка на события
+├── Command Handlers — реализация бизнес-логики
+└── External Services — интеграции
+```
+
+Чистое разделение. Domain не знает про HTTP, базу данных, Kafka. Всё это — детали реализации.
+
+### CQRS/Event Sourcing готовность
+
+```rust
+// Command side
+handler.handle(RegisterUser { email, name }).await?;
+
+// Query side
+let users = pool.list_filtered(&query, 100, 0).await?;
+
+// Event side
+match event {
+    UserEvent::Created(user) => kafka.send("user.created", &user).await?,
+    UserEvent::Updated { id, changes } => audit_log.record(id, changes).await?,
+    _ => {}
+}
+```
+
+Хочешь простой CRUD? Получи. Хочешь полноценный CQRS? Включи `commands` и `events`. Архитектура растёт вместе с проектом.
+
+### Расширяемость
+
+**Уровень 1: Базовый CRUD**
+```rust
+#[entity(table = "users")]
+```
+
+**Уровень 2: + Фильтрация**
+```rust
+#[entity(table = "users")]
+// + #[filter] на полях
+```
+
+**Уровень 3: + События и хуки**
+```rust
+#[entity(table = "users", events, hooks)]
+```
+
+**Уровень 4: + CQRS команды**
+```rust
+#[entity(table = "users", events, hooks, commands)]
+#[command(Register)]
+#[command(Deactivate, requires_id)]
+```
+
+**Уровень 5: Полный контроль**
+```rust
+#[entity(table = "users", sql = "trait", events, hooks, commands)]
+// Свой SQL, своя логика, но с сохранением всех DTO и типов
+```
+
+Начни просто. Добавляй фичи по мере роста. Не переписывай — расширяй.
+
+---
+
+## Безопасность
+
+```rust
+#[field(skip)]
+pub password_hash: String,
+```
+
+`skip` означает: это поле **никогда** не появится в:
+- `CreateUserRequest` (нельзя передать извне)
+- `UpdateUserRequest` (нельзя изменить через API)
+- `UserResponse` (нельзя случайно вернуть клиенту)
+
+Единственный способ работать с `password_hash` — напрямую через entity в коде. Утечка невозможна по дизайну.
+
+---
+
+## Почему это круто
+
+| Аспект | Что получаешь |
+|--------|---------------|
+| **Скорость разработки** | 10 сущностей за час вместо дня |
+| **Надёжность** | Compile-time проверка всего |
+| **Безопасность** | Невозможно случайно утечь данные |
+| **Производительность** | Zero-cost, как написанный вручную код |
+| **Понятность** | Прозрачная генерация, никакой магии |
+| **Гибкость** | От простого CRUD до CQRS за один атрибут |
+| **Масштабируемость** | Архитектура растёт с проектом |
+| **Поддерживаемость** | Один источник истины, меньше багов |
+
+---
 
 ## Документация
 
 | Тема | Описание |
 |------|----------|
-| [[Attributes-ru\|Атрибуты]] | Полный справочник атрибутов |
-| [[Filtering-ru\|Фильтрация]] | Типобезопасная фильтрация запросов |
-| [[Relations-ru\|Связи]] | `belongs_to` и `has_many` |
-| [[Events-ru\|События]] | События жизненного цикла |
-| [[Hooks-ru\|Хуки]] | Before/after хуки |
-| [[Commands-ru\|Команды]] | CQRS-паттерн |
-| [[Custom-SQL-ru\|Свой SQL]] | Сложные запросы |
-| [[Examples-ru\|Примеры]] | Реальные сценарии использования |
+| [[Атрибуты\|Attributes-ru]] | Полный справочник атрибутов |
+| [[Фильтрация\|Filtering-ru]] | Типобезопасная фильтрация запросов |
+| [[Связи\|Relations-ru]] | `belongs_to` и `has_many` |
+| [[События\|Events-ru]] | События жизненного цикла |
+| [[Хуки\|Hooks-ru]] | Before/after хуки |
+| [[Команды\|Commands-ru]] | CQRS-паттерн |
+| [[Кастомный SQL\|Custom-SQL-ru]] | Сложные запросы |
+| [[Примеры\|Examples-ru]] | Реальные сценарии использования |
+| [[Веб-фреймворки\|Web-Frameworks-ru]] | Интеграция с Axum, Actix |
+| [[Лучшие практики\|Best-Practices-ru]] | Рекомендации для продакшена |
 
 ---
 
 <div align="center">
 
+**Это не фреймворк который диктует как жить.**
+**Это инструмент который убирает рутину и даёт строить правильно.**
+
+---
+
+### 🌐 Сменить язык
+
+[🇬🇧 English](Home-en) • [🇷🇺 Русский](#) • [🇰🇷 한국어](Home-ko) • [🇪🇸 Español](Home-es) • [🇨🇳 中文](Home-zh)
+
+---
+
 [![Crates.io](https://img.shields.io/crates/v/entity-derive.svg?style=flat-square)](https://crates.io/crates/entity-derive)
 [![Documentation](https://img.shields.io/docsrs/entity-derive?style=flat-square)](https://docs.rs/entity-derive)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](https://github.com/RAprogramm/entity-derive/blob/main/LICENSES/MIT.txt)
+[![GitHub](https://img.shields.io/badge/GitHub-RAprogramm%2Fentity--derive-black?style=flat-square&logo=github)](https://github.com/RAprogramm/entity-derive)
 
 </div>
