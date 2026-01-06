@@ -1,6 +1,6 @@
 ### Language / Язык / 언어
 
-[![EN](https://img.shields.io/badge/EN-blue?style=flat-square)](Home-en) [![RU](https://img.shields.io/badge/RU-gray?style=flat-square)](Home-ru) [![KO](https://img.shields.io/badge/KO-gray?style=flat-square)](Home-ko)
+[![EN](https://img.shields.io/badge/EN-blue?style=flat-square)](https://github.com/RAprogramm/entity-derive/wiki/Home-en) [![RU](https://img.shields.io/badge/RU-gray?style=flat-square)](https://github.com/RAprogramm/entity-derive/wiki/Home-ru) [![KO](https://img.shields.io/badge/KO-gray?style=flat-square)](https://github.com/RAprogramm/entity-derive/wiki/Home-ko)
 
 ---
 
