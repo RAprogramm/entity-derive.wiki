@@ -13,10 +13,34 @@ Applied to the struct with `#[entity(...)]`:
     schema = "core",
     sql = "full",
     dialect = "postgres",
-    uuid = "v7"
+    uuid = "v7",
+    soft_delete,
+    returning = "full",
+    error = "AppError",
+    events,
+    hooks,
+    commands
 )]
 pub struct User { /* ... */ }
 ```
+
+### Quick Reference
+
+| Attribute | Required | Default | Description |
+|-----------|----------|---------|-------------|
+| `table` | Yes | — | Database table name |
+| `schema` | No | `"public"` | Database schema |
+| `sql` | No | `"full"` | SQL generation level |
+| `dialect` | No | `"postgres"` | Database dialect |
+| `uuid` | No | `"v7"` | UUID version for ID generation |
+| `soft_delete` | No | `false` | Enable soft delete |
+| `returning` | No | `"full"` | RETURNING clause mode |
+| `error` | No | `sqlx::Error` | Custom error type |
+| `events` | No | `false` | Generate lifecycle events |
+| `hooks` | No | `false` | Generate lifecycle hooks trait |
+| `commands` | No | `false` | Enable CQRS command pattern |
+
+---
 
 ### `table` (required)
 
@@ -48,14 +72,9 @@ SQL generation level. Default: `"full"`.
 | `"none"` | No | No | DTOs only, no database |
 
 ```rust
-// Full automation (default)
-#[entity(table = "users", sql = "full")]
-
-// Only trait, implement SQL yourself
-#[entity(table = "users", sql = "trait")]
-
-// No database layer at all
-#[entity(table = "users", sql = "none")]
+#[entity(table = "users", sql = "full")]   // Full automation (default)
+#[entity(table = "users", sql = "trait")]  // Only trait, implement SQL yourself
+#[entity(table = "users", sql = "none")]   // No database layer at all
 ```
 
 ### `dialect` (optional)
@@ -67,12 +86,6 @@ Database dialect for SQL generation. Default: `"postgres"`.
 | `"postgres"` | `"pg"`, `"postgresql"` | `sqlx::PgPool` | Stable |
 | `"clickhouse"` | `"ch"` | `clickhouse::Client` | Planned |
 | `"mongodb"` | `"mongo"` | `mongodb::Client` | Planned |
-
-```rust
-#[entity(table = "users", dialect = "postgres")]    // PostgreSQL
-#[entity(table = "events", dialect = "clickhouse")] // ClickHouse (planned)
-#[entity(table = "docs", dialect = "mongodb")]      // MongoDB (planned)
-```
 
 ### `uuid` (optional)
 
@@ -94,10 +107,131 @@ UUID version for auto-generated primary keys. Default: `"v7"`.
 - No coordination required (unlike sequences)
 - Globally unique across distributed systems
 
-**When to use UUID v4:**
-- Legacy system compatibility
-- Security through randomness
-- When time-ordering is not needed
+### `soft_delete` (optional)
+
+Enable soft delete to mark records as deleted instead of removing them.
+
+```rust
+#[derive(Entity)]
+#[entity(table = "documents", soft_delete)]
+pub struct Document {
+    #[id]
+    pub id: Uuid,
+
+    #[field(create, response)]
+    pub title: String,
+
+    #[field(skip)]
+    pub deleted_at: Option<DateTime<Utc>>,  // Required field
+}
+```
+
+**Generated methods:**
+- `delete()` — Sets `deleted_at = NOW()` instead of DELETE
+- `hard_delete()` — Permanently removes the record
+- `restore()` — Sets `deleted_at = NULL`
+- `find_by_id()` / `list()` — Automatically filter deleted records
+- `find_by_id_with_deleted()` / `list_with_deleted()` — Include deleted records
+
+### `returning` (optional)
+
+Control what data is fetched back after INSERT/UPDATE. Default: `"full"`.
+
+| Mode | SQL Clause | Use Case |
+|------|------------|----------|
+| `"full"` | `RETURNING *` | Get all fields including DB-generated (default) |
+| `"id"` | `RETURNING id` | Confirm insert, return pre-built entity |
+| `"none"` | (no RETURNING) | Fire-and-forget, fastest option |
+| `"col1, col2"` | `RETURNING col1, col2` | Return specific columns |
+
+```rust
+#[entity(table = "logs", returning = "none")]              // Fastest
+#[entity(table = "users", returning = "full")]             // Get DB-generated values
+#[entity(table = "events", returning = "id, created_at")]  // Custom columns
+```
+
+### `error` (optional)
+
+Custom error type for repository. Default: `sqlx::Error`.
+
+```rust
+#[derive(Debug)]
+pub enum AppError {
+    Database(sqlx::Error),
+    NotFound,
+    Validation(String),
+}
+
+impl std::error::Error for AppError {}
+impl std::fmt::Display for AppError { /* ... */ }
+
+// Required: convert from sqlx::Error
+impl From<sqlx::Error> for AppError {
+    fn from(err: sqlx::Error) -> Self {
+        AppError::Database(err)
+    }
+}
+
+#[derive(Entity)]
+#[entity(table = "users", error = "AppError")]
+pub struct User { /* ... */ }
+
+// Generated repository uses AppError:
+// impl UserRepository for PgPool {
+//     type Error = AppError;
+//     ...
+// }
+```
+
+### `events` (optional)
+
+Generate lifecycle events enum. See [[Events]] for details.
+
+```rust
+#[entity(table = "orders", events)]
+```
+
+**Generated:**
+```rust
+pub enum OrderEvent {
+    Created(Order),
+    Updated { id: Uuid, changes: UpdateOrderRequest },
+    Deleted(Uuid),
+}
+```
+
+### `hooks` (optional)
+
+Generate lifecycle hooks trait. See [[Hooks]] for details.
+
+```rust
+#[entity(table = "users", hooks)]
+```
+
+**Generated:**
+```rust
+#[async_trait]
+pub trait UserHooks: Send + Sync {
+    type Error: std::error::Error + Send + Sync;
+
+    async fn before_create(&self, dto: &mut CreateUserRequest) -> Result<(), Self::Error>;
+    async fn after_create(&self, entity: &User) -> Result<(), Self::Error>;
+    async fn before_update(&self, id: &Uuid, dto: &mut UpdateUserRequest) -> Result<(), Self::Error>;
+    async fn after_update(&self, entity: &User) -> Result<(), Self::Error>;
+    async fn before_delete(&self, id: &Uuid) -> Result<(), Self::Error>;
+    async fn after_delete(&self, id: &Uuid) -> Result<(), Self::Error>;
+}
+```
+
+### `commands` (optional)
+
+Enable CQRS command pattern. See [[Commands]] for details.
+
+```rust
+#[entity(table = "users", commands)]
+#[command(Register)]
+#[command(Deactivate, requires_id)]
+```
 
 ---
 
@@ -119,12 +253,6 @@ Marks the primary key field.
 pub id: Uuid,
 ```
 
-**Generated code:**
-```rust
-// In From<CreateUserRequest> for User:
-id: Uuid::now_v7(),  // or Uuid::new_v4() if uuid = "v4"
-```
-
 ### `#[auto]`
 
 Marks auto-generated fields (timestamps, sequences).
@@ -138,17 +266,6 @@ Marks auto-generated fields (timestamps, sequences).
 #[auto]
 #[field(response)]
 pub created_at: DateTime<Utc>,
-
-#[auto]
-#[field(response)]
-pub updated_at: DateTime<Utc>,
-```
-
-**Generated code:**
-```rust
-// In From<CreateUserRequest> for User:
-created_at: Default::default(),
-updated_at: Default::default(),
 ```
 
 ### `#[field(...)]`
@@ -188,13 +305,9 @@ Include field in `UpdateRequest` DTO.
 #[field(update)]
 pub name: String,  // Not Option
 
-#[field(update)]
-pub bio: Option<String>,  // Already Option
-
 // Generated:
 pub struct UpdateUserRequest {
-    pub name: Option<String>,      // Wrapped automatically
-    pub bio: Option<String>,       // Stays as-is
+    pub name: Option<String>,  // Wrapped automatically
 }
 ```
 
@@ -220,15 +333,86 @@ Exclude field from **all** DTOs. Use for sensitive data.
 ```rust
 #[field(skip)]
 pub password_hash: String,
-
-#[field(skip)]
-pub internal_notes: String,
 ```
 
 **Important:** `skip` overrides all other field options. The field will only exist in:
 - Original entity struct
 - `Row` struct (for database reads)
 - `Insertable` struct (for database writes)
+
+### `#[filter]` / `#[filter(...)]`
+
+Generate query filter fields. See [[Filtering]] for details.
+
+```rust
+#[filter]              // Exact match: WHERE field = $n
+#[filter(eq)]          // Same as above
+#[filter(like)]        // Pattern match: WHERE field ILIKE $n
+#[filter(range)]       // Range: WHERE field >= $n AND field <= $m
+```
+
+### `#[belongs_to(Entity)]`
+
+Foreign key relation. See [[Relations]] for details.
+
+```rust
+#[belongs_to(User)]
+pub user_id: Uuid,
+```
+
+**Generated:** `find_user()` method in repository.
+
+### `#[has_many(Entity)]`
+
+One-to-many relation (entity-level). See [[Relations]] for details.
+
+```rust
+#[has_many(Post)]
+pub struct User { /* ... */ }
+```
+
+**Generated:** `find_posts()` method in repository.
+
+### `#[projection(Name: fields)]`
+
+Generate partial view struct (entity-level).
+
+```rust
+#[projection(Public: id, name, avatar)]
+#[projection(Admin: id, name, email, role)]
+pub struct User { /* ... */ }
+```
+
+**Generated:**
+- `UserPublic { id, name, avatar }`
+- `UserAdmin { id, name, email, role }`
+- `From<User>` implementations
+- `find_by_id_public()`, `find_by_id_admin()` methods
+
+---
+
+## Command Attributes
+
+Applied at entity level with `#[command(...)]`.
+
+### Quick Reference
+
+| Syntax | Effect |
+|--------|--------|
+| `#[command(Name)]` | Uses all `#[field(create)]` fields |
+| `#[command(Name: field1, field2)]` | Uses only specified fields (adds `requires_id`) |
+| `#[command(Name, requires_id)]` | Adds ID field, no other fields |
+| `#[command(Name, source = "create")]` | Explicitly use create fields (default) |
+| `#[command(Name, source = "update")]` | Use update fields (optional, adds `requires_id`) |
+| `#[command(Name, source = "none")]` | No payload fields |
+| `#[command(Name, payload = "Type")]` | Uses custom payload struct |
+| `#[command(Name, result = "Type")]` | Uses custom result type |
+| `#[command(Name, kind = "create")]` | Hint: creates entity (default) |
+| `#[command(Name, kind = "update")]` | Hint: modifies entity |
+| `#[command(Name, kind = "delete")]` | Hint: removes entity (returns `()`) |
+| `#[command(Name, kind = "custom")]` | Hint: custom operation |
+
+See [[Commands]] for detailed documentation.
 
 ---
 
@@ -241,29 +425,49 @@ pub internal_notes: String,
     schema = "blog",
     sql = "full",
     dialect = "postgres",
-    uuid = "v7"
+    uuid = "v7",
+    soft_delete,
+    returning = "full",
+    events,
+    hooks,
+    commands
 )]
+#[has_many(Comment)]
+#[projection(Summary: id, title, author_id, created_at)]
+#[command(Publish)]
+#[command(Archive, requires_id)]
 pub struct Post {
     #[id]
     pub id: Uuid,
 
     #[field(create, update, response)]
+    #[filter(like)]
     pub title: String,
 
     #[field(create, update, response)]
     pub content: String,
 
-    #[field(create, response)]  // Set on create, visible, not updatable
+    #[field(create, response)]
+    #[belongs_to(User)]
+    #[filter]
     pub author_id: Uuid,
 
+    #[field(update, response)]
+    pub published: bool,
+
     #[field(response)]
-    pub view_count: i64,  // Read-only, managed by database
+    #[filter(range)]
+    pub view_count: i64,
 
     #[field(skip)]
-    pub moderation_notes: String,  // Internal only
+    pub moderation_notes: String,
+
+    #[field(skip)]
+    pub deleted_at: Option<DateTime<Utc>>,
 
     #[auto]
     #[field(response)]
+    #[filter(range)]
     pub created_at: DateTime<Utc>,
 
     #[auto]
@@ -291,3 +495,13 @@ pub struct Post {
 | Write-only (no return) | `#[field(create)]` only |
 | Custom SQL queries | `sql = "trait"` |
 | DTOs only, no DB | `sql = "none"` |
+| Soft delete records | `soft_delete` on entity |
+| Custom error type | `error = "MyError"` on entity |
+| Filter by exact value | `#[filter]` on field |
+| Filter by pattern | `#[filter(like)]` on field |
+| Filter by range | `#[filter(range)]` on field |
+| Track entity changes | `events` on entity |
+| Run code on lifecycle | `hooks` on entity |
+| Use domain commands | `commands` on entity + `#[command(...)]` |
+| Define relationship | `#[belongs_to(Entity)]` or `#[has_many(Entity)]` |
+| Partial entity view | `#[projection(Name: fields)]` |

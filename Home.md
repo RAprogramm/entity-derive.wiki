@@ -2,7 +2,7 @@
 
 > One macro to rule them all
 
-**entity-derive** is a Rust procedural macro that generates complete domain layer boilerplate from a single entity definition — DTOs, repositories, mappers, and SQL.
+**entity-derive** is a Rust procedural macro that generates complete domain layer boilerplate from a single entity definition — DTOs, repositories, mappers, SQL, events, hooks, and CQRS commands.
 
 ## Why entity-derive?
 
@@ -13,6 +13,9 @@
 | Sensitive data leaks | `#[field(skip)]` guarantees exclusion |
 | Partial update complexity | Auto-wrapping in `Option<T>` |
 | SQL binding errors | Always synchronized |
+| Manual audit logging | `#[entity(events)]` generates events |
+| Scattered validation logic | `#[entity(hooks)]` centralizes lifecycle |
+| Generic CRUD naming | `#[command(...)]` for domain language |
 
 ## Quick Example
 
@@ -20,15 +23,19 @@
 use entity_derive::Entity;
 
 #[derive(Entity)]
-#[entity(table = "users", schema = "core")]
+#[entity(table = "users", schema = "core", hooks, events)]
+#[command(Register)]
+#[command(Deactivate, requires_id)]
 pub struct User {
     #[id]
     pub id: Uuid,
 
     #[field(create, update, response)]
+    #[filter]
     pub name: String,
 
     #[field(create, response)]
+    #[filter(like)]
     pub email: String,
 
     #[field(skip)]
@@ -36,6 +43,7 @@ pub struct User {
 
     #[field(response)]
     #[auto]
+    #[filter(range)]
     pub created_at: DateTime<Utc>,
 }
 ```
@@ -48,13 +56,19 @@ pub struct User {
 - `InsertableUser` — For INSERT operations
 - `UserRepository` — Async CRUD trait
 - `impl UserRepository for PgPool` — SQL implementation
-- 6 `From` implementations — Type conversions
+- `UserQuery` — Type-safe filtering struct
+- `UserEvent` — `Created`, `Updated`, `Deleted` events
+- `UserHooks` — Lifecycle hooks trait
+- `RegisterUser`, `DeactivateUser` — Command structs
+- `UserCommand` — Command enum
+- `UserCommandHandler` — Async command handler trait
+- 6+ `From` implementations — Type conversions
 
 ## Installation
 
 ```toml
 [dependencies]
-entity-derive = { version = "0.2", features = ["postgres"] }
+entity-derive = { version = "0.3", features = ["postgres"] }
 uuid = { version = "1", features = ["v4", "v7"] }
 chrono = { version = "0.4", features = ["serde"] }
 serde = { version = "1", features = ["derive"] }
@@ -74,17 +88,27 @@ sqlx = { version = "0.8", features = ["runtime-tokio", "postgres"] }
 
 ## Learn More
 
+**Getting Started**
 - [[Attributes]] — Complete attribute reference
 - [[Examples]] — Real-world use cases
+
+**Features**
+- [[Filtering]] — Type-safe query filtering
+- [[Relations]] — `belongs_to` and `has_many`
+- [[Events]] — Lifecycle events for audit logging
+- [[Hooks]] — Before/after lifecycle hooks
+- [[Commands]] — CQRS command pattern
+
+**Advanced**
 - [[Custom SQL]] — When you need complex queries
 - [[Web Frameworks]] — Integration with Axum & Actix
 - [[Best Practices]] — Tips for production use
 
 ## Requirements
 
-- Rust 1.92+ (Edition 2024)
+- Rust 1.75+ (MSRV)
 - PostgreSQL (via sqlx)
 
 ## License
 
-[MIT License](https://github.com/RAprogramm/entity-derive/blob/main/LICENSE)
+[MIT License](https://github.com/RAprogramm/entity-derive/blob/main/LICENSES/MIT.txt)

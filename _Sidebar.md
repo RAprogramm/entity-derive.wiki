@@ -8,12 +8,19 @@
 - [[Attributes]]
 - [[Examples]]
 
+**Features**
+- [[Filtering]]
+- [[Relations]]
+- [[Events]]
+- [[Hooks]]
+- [[Commands]]
+
 **Advanced**
 - [[Custom SQL]]
 - [[Web Frameworks]]
+- [[Best Practices]]
 
 **Reference**
-- [[Best Practices]]
 - [API Docs](https://docs.rs/entity-derive)
 - [Crates.io](https://crates.io/crates/entity-derive)
 
