@@ -19,7 +19,8 @@ Applied to the struct with `#[entity(...)]`:
     error = "AppError",
     events,
     hooks,
-    commands
+    commands,
+    transactions
 )]
 pub struct User { /* ... */ }
 ```
@@ -39,6 +40,7 @@ pub struct User { /* ... */ }
 | `events` | No | `false` | Generate lifecycle events |
 | `hooks` | No | `false` | Generate lifecycle hooks trait |
 | `commands` | No | `false` | Enable CQRS command pattern |
+| `transactions` | No | `false` | Generate transaction repository adapter |
 
 ---
 
@@ -232,6 +234,63 @@ Enable CQRS command pattern. See [[Commands]] for details.
 #[command(Register)]
 #[command(Deactivate, requires_id)]
 ```
+
+### `transactions` (optional)
+
+Generate transaction repository adapter for type-safe multi-entity transactions.
+
+```rust
+#[derive(Entity)]
+#[entity(table = "accounts", transactions)]
+pub struct Account {
+    #[id]
+    pub id: Uuid,
+
+    #[field(create, update, response)]
+    pub balance: i64,
+}
+```
+
+**Generated:**
+- `AccountTransactionRepo<'t>` — Repository adapter for transaction context
+- `TransactionWithAccount` trait with `with_accounts()` method
+
+**Usage:**
+```rust
+use entity_core::prelude::*;
+
+async fn transfer(pool: &PgPool, from: Uuid, to: Uuid, amount: i64) -> Result<(), AppError> {
+    Transaction::new(pool)
+        .with_accounts()
+        .run(|mut ctx| async move {
+            let from_acc = ctx.accounts().find_by_id(from).await?
+                .ok_or(AppError::NotFound)?;
+
+            ctx.accounts().update(from, UpdateAccountRequest {
+                balance: Some(from_acc.balance - amount),
+            }).await?;
+
+            ctx.accounts().update(to, UpdateAccountRequest {
+                balance: Some(to_acc.balance + amount),
+            }).await?;
+
+            Ok(())
+        })
+        .await
+}
+```
+
+**Transaction methods:**
+- `create(dto)` — Create entity within transaction
+- `find_by_id(id)` — Find entity by ID
+- `update(id, dto)` — Update entity
+- `delete(id)` — Delete entity (respects `soft_delete`)
+- `list(limit, offset)` — List entities
+
+**Features:**
+- Automatic rollback on error or panic
+- Type-safe builder pattern
+- Full CRUD support within transaction
 
 ---
 
@@ -503,5 +562,6 @@ pub struct Post {
 | Track entity changes | `events` on entity |
 | Run code on lifecycle | `hooks` on entity |
 | Use domain commands | `commands` on entity + `#[command(...)]` |
+| Use multi-entity transactions | `transactions` on entity |
 | Define relationship | `#[belongs_to(Entity)]` or `#[has_many(Entity)]` |
 | Partial entity view | `#[projection(Name: fields)]` |

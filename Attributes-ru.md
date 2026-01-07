@@ -25,7 +25,8 @@
     error = "AppError",
     events,
     hooks,
-    commands
+    commands,
+    transactions
 )]
 pub struct User { /* ... */ }
 ```
@@ -45,6 +46,7 @@ pub struct User { /* ... */ }
 | `events` | Нет | `false` | Генерировать события жизненного цикла |
 | `hooks` | Нет | `false` | Генерировать трейт хуков |
 | `commands` | Нет | `false` | Включить паттерн CQRS-команд |
+| `transactions` | Нет | `false` | Генерировать адаптер для транзакций |
 
 ---
 
@@ -238,6 +240,63 @@ pub trait UserHooks: Send + Sync {
 #[command(Register)]
 #[command(Deactivate, requires_id)]
 ```
+
+### `transactions` (опциональный)
+
+Генерирует адаптер репозитория для типобезопасных транзакций с несколькими сущностями.
+
+```rust
+#[derive(Entity)]
+#[entity(table = "accounts", transactions)]
+pub struct Account {
+    #[id]
+    pub id: Uuid,
+
+    #[field(create, update, response)]
+    pub balance: i64,
+}
+```
+
+**Генерируется:**
+- `AccountTransactionRepo<'t>` — Адаптер репозитория для контекста транзакции
+- Трейт `TransactionWithAccount` с методом `with_accounts()`
+
+**Использование:**
+```rust
+use entity_core::prelude::*;
+
+async fn transfer(pool: &PgPool, from: Uuid, to: Uuid, amount: i64) -> Result<(), AppError> {
+    Transaction::new(pool)
+        .with_accounts()
+        .run(|mut ctx| async move {
+            let from_acc = ctx.accounts().find_by_id(from).await?
+                .ok_or(AppError::NotFound)?;
+
+            ctx.accounts().update(from, UpdateAccountRequest {
+                balance: Some(from_acc.balance - amount),
+            }).await?;
+
+            ctx.accounts().update(to, UpdateAccountRequest {
+                balance: Some(to_acc.balance + amount),
+            }).await?;
+
+            Ok(())
+        })
+        .await
+}
+```
+
+**Методы транзакции:**
+- `create(dto)` — Создать сущность в транзакции
+- `find_by_id(id)` — Найти сущность по ID
+- `update(id, dto)` — Обновить сущность
+- `delete(id)` — Удалить сущность (учитывает `soft_delete`)
+- `list(limit, offset)` — Список сущностей
+
+**Особенности:**
+- Автоматический откат при ошибке или панике
+- Типобезопасный паттерн builder
+- Полная поддержка CRUD в транзакции
 
 ---
 
@@ -509,5 +568,6 @@ pub struct Post {
 | Отслеживать изменения сущности | `events` на сущности |
 | Выполнять код при жизненном цикле | `hooks` на сущности |
 | Использовать доменные команды | `commands` на сущности + `#[command(...)]` |
+| Использовать транзакции с несколькими сущностями | `transactions` на сущности |
 | Определить связь | `#[belongs_to(Entity)]` или `#[has_many(Entity)]` |
 | Частичное представление сущности | `#[projection(Name: fields)]` |
