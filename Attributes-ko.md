@@ -1,11 +1,5 @@
 # 속성 참조
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Attributes-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-gray?style=for-the-badge)](Attributes-ru)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-blue?style=for-the-badge)](#)
-
----
-
 `entity-derive`가 지원하는 모든 속성에 대한 완전한 가이드입니다.
 
 ## 엔티티 레벨 속성
@@ -45,8 +39,6 @@ pub struct User { /* ... */ }
 | `events` | 아니오 | `false` | 생명주기 이벤트 생성 |
 | `hooks` | 아니오 | `false` | 생명주기 훅 트레이트 생성 |
 | `commands` | 아니오 | `false` | CQRS 커맨드 패턴 활성화 |
-
----
 
 ### `table` (필수)
 
@@ -239,8 +231,6 @@ CQRS 커맨드 패턴을 활성화합니다. 자세한 내용은 [[Commands-ko|�
 #[command(Deactivate, requires_id)]
 ```
 
----
-
 ## 필드 레벨 속성
 
 개별 필드에 적용됩니다.
@@ -395,8 +385,6 @@ pub struct User { /* ... */ }
 - `From<User>` 구현
 - `find_by_id_public()`, `find_by_id_admin()` 메서드
 
----
-
 ## 커맨드 속성
 
 `#[command(...)]`를 사용하여 엔티티 레벨에 적용됩니다.
@@ -419,8 +407,6 @@ pub struct User { /* ... */ }
 | `#[command(Name, kind = "custom")]` | 힌트: 커스텀 작업 |
 
 자세한 내용은 [[Commands-ko|커맨드]]를 참조하세요.
-
----
 
 ## 전체 예제
 
@@ -481,8 +467,6 @@ pub struct Post {
     pub updated_at: DateTime<Utc>,
 }
 ```
-
----
 
 ## 결정 매트릭스
 

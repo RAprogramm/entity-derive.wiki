@@ -1,13 +1,5 @@
 # Relaciones de Entidad
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Relations-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-gray?style=for-the-badge)](Relations-ru)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-gray?style=for-the-badge)](Relations-ko)
-[![Español](https://img.shields.io/badge/🇪🇸_Español-blue?style=for-the-badge)](#)
-[![中文](https://img.shields.io/badge/🇨🇳_中文-gray?style=for-the-badge)](Relations-zh)
-
----
-
 Define relaciones entre entidades usando `#[belongs_to]` y `#[has_many]`. Las relaciones generan métodos de navegación type-safe en repositorios.
 
 ## Inicio Rápido

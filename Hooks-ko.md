@@ -1,11 +1,5 @@
 # 생명주기 훅
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Hooks-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-gray?style=for-the-badge)](Hooks-ru)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-blue?style=for-the-badge)](#)
-
----
-
 엔티티 작업 전후에 커스텀 로직을 실행합니다. 훅은 검증, 정규화, 부수 효과, 권한 부여를 가능하게 합니다.
 
 ## 빠른 시작

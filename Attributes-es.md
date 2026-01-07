@@ -1,13 +1,5 @@
 # Referencia de Atributos
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Attributes-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-gray?style=for-the-badge)](Attributes-ru)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-gray?style=for-the-badge)](Attributes-ko)
-[![Español](https://img.shields.io/badge/🇪🇸_Español-blue?style=for-the-badge)](#)
-[![中文](https://img.shields.io/badge/🇨🇳_中文-gray?style=for-the-badge)](Attributes-zh)
-
----
-
 Guía completa de todos los atributos soportados por `entity-derive`.
 
 ## Atributos a Nivel de Entidad
@@ -47,8 +39,6 @@ pub struct User { /* ... */ }
 | `events` | No | `false` | Generar eventos de ciclo de vida |
 | `hooks` | No | `false` | Generar trait de hooks |
 | `commands` | No | `false` | Habilitar patrón CQRS |
-
----
 
 ### `table` (requerido)
 
@@ -241,8 +231,6 @@ Habilita patrón de comandos CQRS. Ver [[Commands-es|Comandos]] para detalles.
 #[command(Deactivate, requires_id)]
 ```
 
----
-
 ## Atributos a Nivel de Campo
 
 Se aplican a campos individuales.
@@ -397,8 +385,6 @@ pub struct User { /* ... */ }
 - Implementaciones `From<User>`
 - Métodos `find_by_id_public()`, `find_by_id_admin()`
 
----
-
 ## Atributos de Comando
 
 Se aplican a nivel de entidad con `#[command(...)]`.
@@ -421,8 +407,6 @@ Se aplican a nivel de entidad con `#[command(...)]`.
 | `#[command(Name, kind = "custom")]` | Sugerencia: operación personalizada |
 
 Ver [[Commands-es|Comandos]] para documentación detallada.
-
----
 
 ## Ejemplo Completo
 
@@ -483,8 +467,6 @@ pub struct Post {
     pub updated_at: DateTime<Utc>,
 }
 ```
-
----
 
 ## Matriz de Decisiones
 

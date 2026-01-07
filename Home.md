@@ -32,6 +32,7 @@
 |---------|---------|--------|---------|------|
 | [Attributes](Attributes-en) | [Атрибуты](Attributes-ru) | [속성](Attributes-ko) | [Atributos](Attributes-es) | [属性](Attributes-zh) |
 | [Events](Events-en) | [События](Events-ru) | [이벤트](Events-ko) | [Eventos](Events-es) | [事件](Events-zh) |
+| [Streams](Streams-en) | [Потоки](Streams-ru) | [스트림](Streams-ko) | [Streams](Streams-es) | [流](Streams-zh) |
 | [Hooks](Hooks-en) | [Хуки](Hooks-ru) | [훅](Hooks-ko) | [Hooks](Hooks-es) | [钩子](Hooks-zh) |
 | [Commands](Commands-en) | [Команды](Commands-ru) | [커맨드](Commands-ko) | [Comandos](Commands-es) | [命令](Commands-zh) |
 | [Filtering](Filtering-en) | [Фильтрация](Filtering-ru) | [필터링](Filtering-ko) | [Filtrado](Filtering-es) | [过滤](Filtering-zh) |

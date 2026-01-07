@@ -1,11 +1,5 @@
 # Интеграция с веб-фреймворками
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Web-Frameworks-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-blue?style=for-the-badge)](#)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-gray?style=for-the-badge)](Web-Frameworks-ko)
-
----
-
 Как использовать `entity-derive` с популярными Rust веб-фреймворками.
 
 ## Axum
@@ -189,8 +183,6 @@ async fn main() {
 }
 ```
 
----
-
 ## Actix Web
 
 ### Обработчики
@@ -316,8 +308,6 @@ async fn main() -> std::io::Result<()> {
 }
 ```
 
----
-
 ## Обработка ошибок
 
 Улучшенная обработка ошибок с пользовательскими типами:
@@ -368,8 +358,6 @@ pub async fn get_user(
 }
 ```
 
----
-
 ## Валидация
 
 Добавьте валидацию с крейтом `validator`:
@@ -397,8 +385,6 @@ pub async fn create_user(
     Ok((StatusCode::CREATED, Json(UserResponse::from(&user))))
 }
 ```
-
----
 
 ## Пагинация
 

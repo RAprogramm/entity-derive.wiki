@@ -1,13 +1,5 @@
 # Integración con Frameworks Web
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Web-Frameworks-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-gray?style=for-the-badge)](Web-Frameworks-ru)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-gray?style=for-the-badge)](Web-Frameworks-ko)
-[![Español](https://img.shields.io/badge/🇪🇸_Español-blue?style=for-the-badge)](#)
-[![中文](https://img.shields.io/badge/🇨🇳_中文-gray?style=for-the-badge)](Web-Frameworks-zh)
-
----
-
 Cómo usar `entity-derive` con frameworks web populares de Rust.
 
 ## Axum
@@ -191,8 +183,6 @@ async fn main() {
 }
 ```
 
----
-
 ## Actix Web
 
 ### Handlers
@@ -318,8 +308,6 @@ async fn main() -> std::io::Result<()> {
 }
 ```
 
----
-
 ## Manejo de Errores
 
 Mejor manejo de errores con tipos personalizados:
@@ -370,8 +358,6 @@ pub async fn get_user(
 }
 ```
 
----
-
 ## Validación
 
 Añade validación con el crate `validator`:
@@ -399,8 +385,6 @@ pub async fn create_user(
     Ok((StatusCode::CREATED, Json(UserResponse::from(&user))))
 }
 ```
-
----
 
 ## Paginación
 

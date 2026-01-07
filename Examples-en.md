@@ -1,7 +1,5 @@
 # Real-World Examples
-
 Practical examples for common use cases.
-
 ## User Management
 
 Classic user entity with authentication fields:
@@ -69,8 +67,6 @@ let user = pool.update(user.id, update).await?;
 // Response is safe - no password_hash, no last_login_ip
 let response = UserResponse::from(&user);
 ```
-
----
 
 ## Blog System
 
@@ -146,8 +142,6 @@ pub struct Category {
     pub created_at: DateTime<Utc>,
 }
 ```
-
----
 
 ## E-Commerce
 
@@ -246,8 +240,6 @@ pub struct Order {
 }
 ```
 
----
-
 ## Multi-Tenant SaaS
 
 Organization-scoped entities:
@@ -307,8 +299,6 @@ pub struct Project {
 }
 ```
 
----
-
 ## DTOs Only (No Database)
 
 For API contracts without persistence:
@@ -340,8 +330,6 @@ This generates only:
 - `From` implementations
 
 No repository, no SQL, no Row/Insertable structs.
-
----
 
 ## Custom Queries Only
 

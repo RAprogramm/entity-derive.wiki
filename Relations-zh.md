@@ -1,13 +1,5 @@
 # 实体关系
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Relations-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-gray?style=for-the-badge)](Relations-ru)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-gray?style=for-the-badge)](Relations-ko)
-[![Español](https://img.shields.io/badge/🇪🇸_Español-gray?style=for-the-badge)](Relations-es)
-[![中文](https://img.shields.io/badge/🇨🇳_中文-blue?style=for-the-badge)](#)
-
----
-
 使用 `#[belongs_to]` 和 `#[has_many]` 定义实体之间的关系。关系在repository中生成类型安全的导航方法。
 
 ## 快速开始

@@ -1,11 +1,5 @@
 # 실제 예제
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Examples-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-gray?style=for-the-badge)](Examples-ru)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-blue?style=for-the-badge)](#)
-
----
-
 일반적인 사용 사례를 위한 실용적인 예제입니다.
 
 ## 사용자 관리
@@ -75,8 +69,6 @@ let user = pool.update(user.id, update).await?;
 // Response는 안전함 - password_hash 없음, last_login_ip 없음
 let response = UserResponse::from(&user);
 ```
-
----
 
 ## 블로그 시스템
 
@@ -152,8 +144,6 @@ pub struct Category {
     pub created_at: DateTime<Utc>,
 }
 ```
-
----
 
 ## E-Commerce
 
@@ -252,8 +242,6 @@ pub struct Order {
 }
 ```
 
----
-
 ## 멀티테넌트 SaaS
 
 조직 범위의 엔티티:
@@ -313,8 +301,6 @@ pub struct Project {
 }
 ```
 
----
-
 ## DTO만 (데이터베이스 없음)
 
 영속성 없는 API 계약용:
@@ -346,8 +332,6 @@ pub struct WebhookPayload {
 - `From` 구현
 
 리포지토리 없음, SQL 없음, Row/Insertable 구조체 없음.
-
----
 
 ## 커스텀 쿼리만
 

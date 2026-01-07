@@ -1,7 +1,5 @@
 # CQRS Commands
-
 Define business-oriented commands instead of generic CRUD. Commands bring domain language to your API and enable the Command Query Responsibility Segregation (CQRS) pattern.
-
 ## Quick Start
 
 ```rust

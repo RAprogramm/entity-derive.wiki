@@ -1,13 +1,5 @@
 # CQRS命令
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Commands-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-gray?style=for-the-badge)](Commands-ru)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-gray?style=for-the-badge)](Commands-ko)
-[![Español](https://img.shields.io/badge/🇪🇸_Español-gray?style=for-the-badge)](Commands-es)
-[![中文](https://img.shields.io/badge/🇨🇳_中文-blue?style=for-the-badge)](#)
-
----
-
 定义面向业务的命令而不是通用CRUD。命令将领域语言带入你的API，并启用命令查询职责分离（CQRS）模式。
 
 ## 快速开始

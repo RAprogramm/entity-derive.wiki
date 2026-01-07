@@ -1,13 +1,5 @@
 # Web框架集成
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Web-Frameworks-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-gray?style=for-the-badge)](Web-Frameworks-ru)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-gray?style=for-the-badge)](Web-Frameworks-ko)
-[![Español](https://img.shields.io/badge/🇪🇸_Español-gray?style=for-the-badge)](Web-Frameworks-es)
-[![中文](https://img.shields.io/badge/🇨🇳_中文-blue?style=for-the-badge)](#)
-
----
-
 如何在流行的Rust Web框架中使用 `entity-derive`。
 
 ## Axum
@@ -191,8 +183,6 @@ async fn main() {
 }
 ```
 
----
-
 ## Actix Web
 
 ### 处理器
@@ -318,8 +308,6 @@ async fn main() -> std::io::Result<()> {
 }
 ```
 
----
-
 ## 错误处理
 
 使用自定义类型进行更好的错误处理：
@@ -370,8 +358,6 @@ pub async fn get_user(
 }
 ```
 
----
-
 ## 验证
 
 使用 `validator` crate 添加验证：
@@ -399,8 +385,6 @@ pub async fn create_user(
     Ok((StatusCode::CREATED, Json(UserResponse::from(&user))))
 }
 ```
-
----
 
 ## 分页
 

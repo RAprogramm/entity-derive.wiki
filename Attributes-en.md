@@ -1,7 +1,5 @@
 # Attributes Reference
-
 Complete guide to all attributes supported by `entity-derive`.
-
 ## Entity-Level Attributes
 
 Applied to the struct with `#[entity(...)]`:
@@ -41,8 +39,6 @@ pub struct User { /* ... */ }
 | `hooks` | No | `false` | Generate lifecycle hooks trait |
 | `commands` | No | `false` | Enable CQRS command pattern |
 | `transactions` | No | `false` | Generate transaction repository adapter |
-
----
 
 ### `table` (required)
 
@@ -292,8 +288,6 @@ async fn transfer(pool: &PgPool, from: Uuid, to: Uuid, amount: i64) -> Result<()
 - Type-safe builder pattern
 - Full CRUD support within transaction
 
----
-
 ## Field-Level Attributes
 
 Applied to individual fields.
@@ -448,8 +442,6 @@ pub struct User { /* ... */ }
 - `From<User>` implementations
 - `find_by_id_public()`, `find_by_id_admin()` methods
 
----
-
 ## Command Attributes
 
 Applied at entity level with `#[command(...)]`.
@@ -472,8 +464,6 @@ Applied at entity level with `#[command(...)]`.
 | `#[command(Name, kind = "custom")]` | Hint: custom operation |
 
 See [[Commands]] for detailed documentation.
-
----
 
 ## Complete Example
 
@@ -534,8 +524,6 @@ pub struct Post {
     pub updated_at: DateTime<Utc>,
 }
 ```
-
----
 
 ## Decision Matrix
 

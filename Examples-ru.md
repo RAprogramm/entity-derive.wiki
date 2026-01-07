@@ -1,11 +1,5 @@
 # Практические примеры
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Examples-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-blue?style=for-the-badge)](#)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-gray?style=for-the-badge)](Examples-ko)
-
----
-
 Практические примеры для распространённых случаев использования.
 
 ## Управление пользователями
@@ -75,8 +69,6 @@ let user = pool.update(user.id, update).await?;
 // Response безопасен - без password_hash, без last_login_ip
 let response = UserResponse::from(&user);
 ```
-
----
 
 ## Блог-система
 
@@ -152,8 +144,6 @@ pub struct Category {
     pub created_at: DateTime<Utc>,
 }
 ```
-
----
 
 ## E-Commerce
 
@@ -252,8 +242,6 @@ pub struct Order {
 }
 ```
 
----
-
 ## Многотенантный SaaS
 
 Сущности с привязкой к организации:
@@ -313,8 +301,6 @@ pub struct Project {
 }
 ```
 
----
-
 ## Только DTO (без базы данных)
 
 Для API-контрактов без персистенции:
@@ -346,8 +332,6 @@ pub struct WebhookPayload {
 - Реализации `From`
 
 Без репозитория, без SQL, без Row/Insertable структур.
-
----
 
 ## Только пользовательские запросы
 

@@ -1,7 +1,5 @@
 # Entity Relations
-
 Define relationships between entities using `#[belongs_to]` and `#[has_many]`. Relations generate type-safe navigation methods in repositories.
-
 ## Quick Start
 
 ```rust

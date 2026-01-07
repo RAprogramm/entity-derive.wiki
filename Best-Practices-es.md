@@ -1,13 +1,5 @@
 # Mejores Prácticas
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Best-Practices-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-gray?style=for-the-badge)](Best-Practices-ru)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-gray?style=for-the-badge)](Best-Practices-ko)
-[![Español](https://img.shields.io/badge/🇪🇸_Español-blue?style=for-the-badge)](#)
-[![中文](https://img.shields.io/badge/🇨🇳_中文-gray?style=for-the-badge)](Best-Practices-zh)
-
----
-
 Guías para usar `entity-derive` efectivamente en producción.
 
 ## Diseño de Entidades
@@ -82,8 +74,6 @@ pub email: String,
 pub bio: Option<String>,
 ```
 
----
-
 ## Seguridad
 
 ### Siempre Usa `#[field(skip)]` para Datos Sensibles
@@ -142,8 +132,6 @@ pub struct AdminUser {
 }
 ```
 
----
-
 ## Rendimiento
 
 ### Usa `sql = "trait"` para Consultas Complejas
@@ -201,8 +189,6 @@ for post in &posts {
 // Bueno: Una sola consulta con join
 let posts_with_authors = pool.list_with_authors(100, 0).await?;  // 1 consulta
 ```
-
----
 
 ## Testing
 
@@ -275,8 +261,6 @@ fn test_update_request_is_partial() {
 }
 ```
 
----
-
 ## Organización del Proyecto
 
 ### Estructura Recomendada
@@ -324,8 +308,6 @@ pub use user::*;
 pub use session::*;
 pub use api_key::*;
 ```
-
----
 
 ## Errores Comunes
 
@@ -377,8 +359,6 @@ pub async fn create_user(pool: State<PgPool>, request: Json<CreateUserRequest>) 
     // Todo mezclado
 }
 ```
-
----
 
 ## Lista de Verificación
 

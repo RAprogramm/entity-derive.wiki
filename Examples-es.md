@@ -1,13 +1,5 @@
 # Ejemplos del Mundo Real
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Examples-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-gray?style=for-the-badge)](Examples-ru)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-gray?style=for-the-badge)](Examples-ko)
-[![Español](https://img.shields.io/badge/🇪🇸_Español-blue?style=for-the-badge)](#)
-[![中文](https://img.shields.io/badge/🇨🇳_中文-gray?style=for-the-badge)](Examples-zh)
-
----
-
 Ejemplos prácticos para casos de uso comunes.
 
 ## Gestión de Usuarios
@@ -77,8 +69,6 @@ let user = pool.update(user.id, update).await?;
 // La respuesta es segura - sin password_hash, sin last_login_ip
 let response = UserResponse::from(&user);
 ```
-
----
 
 ## Sistema de Blog
 
@@ -154,8 +144,6 @@ pub struct Category {
     pub created_at: DateTime<Utc>,
 }
 ```
-
----
 
 ## E-Commerce
 
@@ -254,8 +242,6 @@ pub struct Order {
 }
 ```
 
----
-
 ## SaaS Multi-Tenant
 
 Entidades con ámbito de organización:
@@ -315,8 +301,6 @@ pub struct Project {
 }
 ```
 
----
-
 ## Solo DTOs (Sin Base de Datos)
 
 Para contratos de API sin persistencia:
@@ -348,8 +332,6 @@ Esto genera solo:
 - Implementaciones `From`
 
 Sin repositorio, sin SQL, sin estructuras Row/Insertable.
-
----
 
 ## Solo Consultas Personalizadas
 

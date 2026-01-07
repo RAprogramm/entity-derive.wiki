@@ -1,11 +1,5 @@
 # Фильтрация запросов
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Filtering-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-blue?style=for-the-badge)](#)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-gray?style=for-the-badge)](Filtering-ko)
-
----
-
 Генерация типобезопасных структур запросов для фильтрации сущностей. Фильтрация позволяет реализовать пагинацию, поиск и запросы по диапазонам с безопасностью на этапе компиляции.
 
 ## Быстрый старт

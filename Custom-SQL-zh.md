@@ -1,13 +1,5 @@
 # 自定义SQL查询
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Custom-SQL-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-gray?style=for-the-badge)](Custom-SQL-ru)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-gray?style=for-the-badge)](Custom-SQL-ko)
-[![Español](https://img.shields.io/badge/🇪🇸_Español-gray?style=for-the-badge)](Custom-SQL-es)
-[![中文](https://img.shields.io/badge/🇨🇳_中文-blue?style=for-the-badge)](#)
-
----
-
 当自动生成的SQL不够用时，使用 `sql = "trait"` 获得完全控制。
 
 ## 何时使用自定义SQL
@@ -119,8 +111,6 @@ impl PostRepository for PgPool {
 }
 ```
 
----
-
 ## 示例：带作者Join的文章
 
 ```rust
@@ -166,8 +156,6 @@ impl PostRepositoryExt for PgPool {
 }
 ```
 
----
-
 ## 示例：全文搜索
 
 ```rust
@@ -196,8 +184,6 @@ impl PostSearchRepository for PgPool {
     }
 }
 ```
-
----
 
 ## 示例：软删除
 
@@ -263,8 +249,6 @@ pub trait PostAdminRepository {
 }
 ```
 
----
-
 ## 示例：乐观锁
 
 ```rust
@@ -323,8 +307,6 @@ impl DocumentRepository for PgPool {
     // ... 其他方法
 }
 ```
-
----
 
 ## 自定义SQL最佳实践
 

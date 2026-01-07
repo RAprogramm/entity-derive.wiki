@@ -1,11 +1,5 @@
 # Хуки жизненного цикла
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Hooks-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-blue?style=for-the-badge)](#)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-gray?style=for-the-badge)](Hooks-ko)
-
----
-
 Выполнение пользовательской логики до и после операций с сущностями. Хуки позволяют реализовать валидацию, нормализацию, побочные эффекты и авторизацию.
 
 ## Быстрый старт

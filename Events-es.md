@@ -1,13 +1,5 @@
 # Eventos del Ciclo de Vida
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Events-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-gray?style=for-the-badge)](Events-ru)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-gray?style=for-the-badge)](Events-ko)
-[![Español](https://img.shields.io/badge/🇪🇸_Español-blue?style=for-the-badge)](#)
-[![中文](https://img.shields.io/badge/🇨🇳_中文-gray?style=for-the-badge)](Events-zh)
-
----
-
 Genera eventos de dominio para cambios en el ciclo de vida de entidades. Los eventos permiten registro de auditoría, event sourcing e integración con colas de mensajes.
 
 ## Inicio Rápido

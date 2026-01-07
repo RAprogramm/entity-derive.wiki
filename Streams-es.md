@@ -1,7 +1,5 @@
 # Streams en Tiempo Real
-
 Suscríbete a cambios de entidades en tiempo real usando Postgres LISTEN/NOTIFY. Los streams permiten dashboards en vivo, notificaciones instantáneas, invalidación de caché y arquitecturas orientadas a eventos.
-
 ## Inicio Rápido
 
 ```rust

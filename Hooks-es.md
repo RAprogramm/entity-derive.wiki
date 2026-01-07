@@ -1,13 +1,5 @@
 # Hooks del Ciclo de Vida
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Hooks-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-gray?style=for-the-badge)](Hooks-ru)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-gray?style=for-the-badge)](Hooks-ko)
-[![Español](https://img.shields.io/badge/🇪🇸_Español-blue?style=for-the-badge)](#)
-[![中文](https://img.shields.io/badge/🇨🇳_中文-gray?style=for-the-badge)](Hooks-zh)
-
----
-
 Ejecuta lógica personalizada antes y después de operaciones de entidad. Los hooks permiten validación, normalización, efectos secundarios y autorización.
 
 ## Inicio Rápido

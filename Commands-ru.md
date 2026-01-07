@@ -1,11 +1,5 @@
 # CQRS-команды
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Commands-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-blue?style=for-the-badge)](#)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-gray?style=for-the-badge)](Commands-ko)
-
----
-
 Определение бизнес-ориентированных команд вместо обобщённого CRUD. Команды привносят доменный язык в API и реализуют паттерн Command Query Responsibility Segregation (CQRS).
 
 ## Быстрый старт

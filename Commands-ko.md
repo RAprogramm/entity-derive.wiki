@@ -1,11 +1,5 @@
 # CQRS 커맨드
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Commands-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-gray?style=for-the-badge)](Commands-ru)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-blue?style=for-the-badge)](#)
-
----
-
 일반적인 CRUD 대신 비즈니스 지향 커맨드를 정의합니다. 커맨드는 도메인 언어를 API에 도입하고 CQRS(Command Query Responsibility Segregation) 패턴을 가능하게 합니다.
 
 ## 빠른 시작

@@ -1,11 +1,5 @@
 # События жизненного цикла
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Events-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-blue?style=for-the-badge)](#)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-gray?style=for-the-badge)](Events-ko)
-
----
-
 Генерация доменных событий для изменений жизненного цикла сущности. События позволяют вести журнал аудита, реализовывать Event Sourcing и интегрироваться с очередями сообщений.
 
 ## Быстрый старт

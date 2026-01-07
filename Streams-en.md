@@ -1,7 +1,5 @@
 # Real-Time Streams
-
 Subscribe to entity changes in real-time using Postgres LISTEN/NOTIFY. Streams enable live dashboards, instant notifications, cache invalidation, and event-driven architectures.
-
 ## Quick Start
 
 ```rust

@@ -1,11 +1,5 @@
 # 모범 사례
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Best-Practices-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-gray?style=for-the-badge)](Best-Practices-ru)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-blue?style=for-the-badge)](#)
-
----
-
 프로덕션에서 `entity-derive`를 효과적으로 사용하기 위한 가이드라인입니다.
 
 ## 엔티티 설계
@@ -80,8 +74,6 @@ pub email: String,
 pub bio: Option<String>,
 ```
 
----
-
 ## 보안
 
 ### 민감한 데이터에는 항상 `#[field(skip)]` 사용
@@ -140,8 +132,6 @@ pub struct AdminUser {
 }
 ```
 
----
-
 ## 성능
 
 ### 복잡한 쿼리에는 `sql = "trait"` 사용
@@ -199,8 +189,6 @@ for post in &posts {
 // 좋음: JOIN을 사용한 단일 쿼리
 let posts_with_authors = pool.list_with_authors(100, 0).await?;  // 1개의 쿼리
 ```
-
----
 
 ## 테스트
 
@@ -273,8 +261,6 @@ fn test_update_request_is_partial() {
 }
 ```
 
----
-
 ## 프로젝트 구성
 
 ### 권장 구조
@@ -322,8 +308,6 @@ pub use user::*;
 pub use session::*;
 pub use api_key::*;
 ```
-
----
 
 ## 흔한 실수
 
@@ -375,8 +359,6 @@ pub async fn create_user(pool: State<PgPool>, request: Json<CreateUserRequest>) 
     // 전부 섞여있음
 }
 ```
-
----
 
 ## 체크리스트
 

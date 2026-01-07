@@ -1,7 +1,5 @@
 # Lifecycle Events
-
 Generate domain events for entity lifecycle changes. Events enable audit logging, event sourcing, and integration with message queues.
-
 ## Quick Start
 
 ```rust

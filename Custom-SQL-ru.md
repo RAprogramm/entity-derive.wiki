@@ -1,11 +1,5 @@
 # Пользовательские SQL-запросы
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Custom-SQL-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-blue?style=for-the-badge)](#)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-gray?style=for-the-badge)](Custom-SQL-ko)
-
----
-
 Когда автоматически сгенерированного SQL недостаточно, используйте `sql = "trait"` для полного контроля.
 
 ## Когда использовать пользовательский SQL
@@ -117,8 +111,6 @@ impl PostRepository for PgPool {
 }
 ```
 
----
-
 ## Пример: Посты с JOIN автора
 
 ```rust
@@ -164,8 +156,6 @@ impl PostRepositoryExt for PgPool {
 }
 ```
 
----
-
 ## Пример: Полнотекстовый поиск
 
 ```rust
@@ -194,8 +184,6 @@ impl PostSearchRepository for PgPool {
     }
 }
 ```
-
----
 
 ## Пример: Мягкое удаление
 
@@ -261,8 +249,6 @@ pub trait PostAdminRepository {
 }
 ```
 
----
-
 ## Пример: Оптимистичная блокировка
 
 ```rust
@@ -321,8 +307,6 @@ impl DocumentRepository for PgPool {
     // ... другие методы
 }
 ```
-
----
 
 ## Лучшие практики для пользовательского SQL
 

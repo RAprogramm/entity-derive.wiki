@@ -1,11 +1,5 @@
 # Связи сущностей
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Relations-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-blue?style=for-the-badge)](#)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-gray?style=for-the-badge)](Relations-ko)
-
----
-
 Определение связей между сущностями с помощью `#[belongs_to]` и `#[has_many]`. Связи генерируют типобезопасные методы навигации в репозиториях.
 
 ## Быстрый старт

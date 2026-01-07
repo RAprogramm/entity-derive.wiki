@@ -1,11 +1,5 @@
 # 쿼리 필터링
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Filtering-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-gray?style=for-the-badge)](Filtering-ru)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-blue?style=for-the-badge)](#)
-
----
-
 엔티티 필터링을 위한 타입 안전 쿼리 구조체를 생성합니다. 필터링은 컴파일 타임 안전성으로 페이지네이션, 검색, 범위 쿼리를 가능하게 합니다.
 
 ## 빠른 시작

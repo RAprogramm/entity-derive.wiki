@@ -1,11 +1,5 @@
 # 웹 프레임워크 통합
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Web-Frameworks-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-gray?style=for-the-badge)](Web-Frameworks-ru)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-blue?style=for-the-badge)](#)
-
----
-
 `entity-derive`를 인기 있는 Rust 웹 프레임워크와 함께 사용하는 방법입니다.
 
 ## Axum
@@ -189,8 +183,6 @@ async fn main() {
 }
 ```
 
----
-
 ## Actix Web
 
 ### 핸들러
@@ -316,8 +308,6 @@ async fn main() -> std::io::Result<()> {
 }
 ```
 
----
-
 ## 에러 처리
 
 커스텀 에러 타입으로 더 나은 에러 처리:
@@ -368,8 +358,6 @@ pub async fn get_user(
 }
 ```
 
----
-
 ## 검증
 
 `validator` 크레이트로 검증 추가:
@@ -397,8 +385,6 @@ pub async fn create_user(
     Ok((StatusCode::CREATED, Json(UserResponse::from(&user))))
 }
 ```
-
----
 
 ## 페이지네이션
 

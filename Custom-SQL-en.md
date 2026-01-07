@@ -1,7 +1,5 @@
 # Custom SQL Queries
-
 When the auto-generated SQL isn't enough, use `sql = "trait"` for full control.
-
 ## When to Use Custom SQL
 
 - **Joins** — Related entities in single query
@@ -111,8 +109,6 @@ impl PostRepository for PgPool {
 }
 ```
 
----
-
 ## Example: Posts with Author Join
 
 ```rust
@@ -158,8 +154,6 @@ impl PostRepositoryExt for PgPool {
 }
 ```
 
----
-
 ## Example: Full-Text Search
 
 ```rust
@@ -188,8 +182,6 @@ impl PostSearchRepository for PgPool {
     }
 }
 ```
-
----
 
 ## Example: Soft Deletes
 
@@ -255,8 +247,6 @@ pub trait PostAdminRepository {
 }
 ```
 
----
-
 ## Example: Optimistic Locking
 
 ```rust
@@ -315,8 +305,6 @@ impl DocumentRepository for PgPool {
     // ... other methods
 }
 ```
-
----
 
 ## Best Practices for Custom SQL
 

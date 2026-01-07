@@ -1,11 +1,5 @@
 # Лучшие практики
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Best-Practices-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-blue?style=for-the-badge)](#)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-gray?style=for-the-badge)](Best-Practices-ko)
-
----
-
 Рекомендации по эффективному использованию `entity-derive` в продакшене.
 
 ## Проектирование сущностей
@@ -80,8 +74,6 @@ pub email: String,
 pub bio: Option<String>,
 ```
 
----
-
 ## Безопасность
 
 ### Всегда используйте `#[field(skip)]` для конфиденциальных данных
@@ -140,8 +132,6 @@ pub struct AdminUser {
 }
 ```
 
----
-
 ## Производительность
 
 ### Используйте `sql = "trait"` для сложных запросов
@@ -199,8 +189,6 @@ for post in &posts {
 // Хорошо: Один запрос с JOIN
 let posts_with_authors = pool.list_with_authors(100, 0).await?;  // 1 запрос
 ```
-
----
 
 ## Тестирование
 
@@ -273,8 +261,6 @@ fn test_update_request_is_partial() {
 }
 ```
 
----
-
 ## Организация проекта
 
 ### Рекомендуемая структура
@@ -322,8 +308,6 @@ pub use user::*;
 pub use session::*;
 pub use api_key::*;
 ```
-
----
 
 ## Распространённые ошибки
 
@@ -375,8 +359,6 @@ pub async fn create_user(pool: State<PgPool>, request: Json<CreateUserRequest>) 
     // Всё перемешано
 }
 ```
-
----
 
 ## Чек-лист
 

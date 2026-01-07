@@ -1,13 +1,5 @@
 # 实际案例
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Examples-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-gray?style=for-the-badge)](Examples-ru)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-gray?style=for-the-badge)](Examples-ko)
-[![Español](https://img.shields.io/badge/🇪🇸_Español-gray?style=for-the-badge)](Examples-es)
-[![中文](https://img.shields.io/badge/🇨🇳_中文-blue?style=for-the-badge)](#)
-
----
-
 常见用例的实用示例。
 
 ## 用户管理
@@ -77,8 +69,6 @@ let user = pool.update(user.id, update).await?;
 // 响应是安全的 - 没有 password_hash，没有 last_login_ip
 let response = UserResponse::from(&user);
 ```
-
----
 
 ## 博客系统
 
@@ -154,8 +144,6 @@ pub struct Category {
     pub created_at: DateTime<Utc>,
 }
 ```
-
----
 
 ## 电商系统
 
@@ -254,8 +242,6 @@ pub struct Order {
 }
 ```
 
----
-
 ## 多租户SaaS
 
 组织范围内的实体：
@@ -315,8 +301,6 @@ pub struct Project {
 }
 ```
 
----
-
 ## 仅DTO（无数据库）
 
 用于没有持久化的API契约：
@@ -348,8 +332,6 @@ pub struct WebhookPayload {
 - `From` 实现
 
 没有repository，没有SQL，没有Row/Insertable结构体。
-
----
 
 ## 仅自定义查询
 

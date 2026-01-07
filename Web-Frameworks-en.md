@@ -1,7 +1,5 @@
 # Web Framework Integration
-
 How to use `entity-derive` with popular Rust web frameworks.
-
 ## Axum
 
 ### Project Structure
@@ -183,8 +181,6 @@ async fn main() {
 }
 ```
 
----
-
 ## Actix Web
 
 ### Handlers
@@ -310,8 +306,6 @@ async fn main() -> std::io::Result<()> {
 }
 ```
 
----
-
 ## Error Handling
 
 Better error handling with custom error types:
@@ -362,8 +356,6 @@ pub async fn get_user(
 }
 ```
 
----
-
 ## Validation
 
 Add validation with the `validator` crate:
@@ -391,8 +383,6 @@ pub async fn create_user(
     Ok((StatusCode::CREATED, Json(UserResponse::from(&user))))
 }
 ```
-
----
 
 ## Pagination
 

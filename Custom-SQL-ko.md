@@ -1,11 +1,5 @@
 # 커스텀 SQL 쿼리
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Custom-SQL-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-gray?style=for-the-badge)](Custom-SQL-ru)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-blue?style=for-the-badge)](#)
-
----
-
 자동 생성된 SQL이 충분하지 않을 때 `sql = "trait"`를 사용하여 완전한 제어를 합니다.
 
 ## 커스텀 SQL을 사용해야 할 때
@@ -117,8 +111,6 @@ impl PostRepository for PgPool {
 }
 ```
 
----
-
 ## 예제: 작성자 JOIN이 있는 게시물
 
 ```rust
@@ -164,8 +156,6 @@ impl PostRepositoryExt for PgPool {
 }
 ```
 
----
-
 ## 예제: 전문 검색
 
 ```rust
@@ -194,8 +184,6 @@ impl PostSearchRepository for PgPool {
     }
 }
 ```
-
----
 
 ## 예제: 소프트 삭제
 
@@ -261,8 +249,6 @@ pub trait PostAdminRepository {
 }
 ```
 
----
-
 ## 예제: 낙관적 잠금
 
 ```rust
@@ -321,8 +307,6 @@ impl DocumentRepository for PgPool {
     // ... 다른 메서드
 }
 ```
-
----
 
 ## 커스텀 SQL 모범 사례
 

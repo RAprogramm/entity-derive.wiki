@@ -1,13 +1,5 @@
 # Consultas SQL Personalizadas
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Custom-SQL-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-gray?style=for-the-badge)](Custom-SQL-ru)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-gray?style=for-the-badge)](Custom-SQL-ko)
-[![Español](https://img.shields.io/badge/🇪🇸_Español-blue?style=for-the-badge)](#)
-[![中文](https://img.shields.io/badge/🇨🇳_中文-gray?style=for-the-badge)](Custom-SQL-zh)
-
----
-
 Cuando el SQL generado automáticamente no es suficiente, usa `sql = "trait"` para control total.
 
 ## Cuándo Usar SQL Personalizado
@@ -119,8 +111,6 @@ impl PostRepository for PgPool {
 }
 ```
 
----
-
 ## Ejemplo: Posts con Join de Autor
 
 ```rust
@@ -166,8 +156,6 @@ impl PostRepositoryExt for PgPool {
 }
 ```
 
----
-
 ## Ejemplo: Búsqueda Full-Text
 
 ```rust
@@ -196,8 +184,6 @@ impl PostSearchRepository for PgPool {
     }
 }
 ```
-
----
 
 ## Ejemplo: Borrado Lógico
 
@@ -263,8 +249,6 @@ pub trait PostAdminRepository {
 }
 ```
 
----
-
 ## Ejemplo: Bloqueo Optimista
 
 ```rust
@@ -323,8 +307,6 @@ impl DocumentRepository for PgPool {
     // ... otros métodos
 }
 ```
-
----
 
 ## Mejores Prácticas para SQL Personalizado
 

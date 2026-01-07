@@ -1,11 +1,5 @@
 # 생명주기 이벤트
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Events-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-gray?style=for-the-badge)](Events-ru)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-blue?style=for-the-badge)](#)
-
----
-
 엔티티 생명주기 변경에 대한 도메인 이벤트를 생성합니다. 이벤트는 감사 로깅, 이벤트 소싱, 메시지 큐 통합을 가능하게 합니다.
 
 ## 빠른 시작

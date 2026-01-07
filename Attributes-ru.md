@@ -1,11 +1,5 @@
 # Справочник атрибутов
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Attributes-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-blue?style=for-the-badge)](#)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-gray?style=for-the-badge)](Attributes-ko)
-
----
-
 Полное руководство по всем атрибутам, поддерживаемым `entity-derive`.
 
 ## Атрибуты уровня сущности
@@ -47,8 +41,6 @@ pub struct User { /* ... */ }
 | `hooks` | Нет | `false` | Генерировать трейт хуков |
 | `commands` | Нет | `false` | Включить паттерн CQRS-команд |
 | `transactions` | Нет | `false` | Генерировать адаптер для транзакций |
-
----
 
 ### `table` (обязательный)
 
@@ -298,8 +290,6 @@ async fn transfer(pool: &PgPool, from: Uuid, to: Uuid, amount: i64) -> Result<()
 - Типобезопасный паттерн builder
 - Полная поддержка CRUD в транзакции
 
----
-
 ## Атрибуты уровня поля
 
 Применяются к отдельным полям.
@@ -454,8 +444,6 @@ pub struct User { /* ... */ }
 - Реализации `From<User>`
 - Методы `find_by_id_public()`, `find_by_id_admin()`
 
----
-
 ## Атрибуты команд
 
 Применяются на уровне сущности с помощью `#[command(...)]`.
@@ -478,8 +466,6 @@ pub struct User { /* ... */ }
 | `#[command(Name, kind = "custom")]` | Подсказка: пользовательская операция |
 
 Подробнее см. [[Commands-ru|Команды]].
-
----
 
 ## Полный пример
 
@@ -540,8 +526,6 @@ pub struct Post {
     pub updated_at: DateTime<Utc>,
 }
 ```
-
----
 
 ## Матрица решений
 

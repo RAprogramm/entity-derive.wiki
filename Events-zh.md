@@ -1,13 +1,5 @@
 # 生命周期事件
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Events-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-gray?style=for-the-badge)](Events-ru)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-gray?style=for-the-badge)](Events-ko)
-[![Español](https://img.shields.io/badge/🇪🇸_Español-gray?style=for-the-badge)](Events-es)
-[![中文](https://img.shields.io/badge/🇨🇳_中文-blue?style=for-the-badge)](#)
-
----
-
 为实体生命周期变更生成领域事件。事件支持审计日志、事件溯源和消息队列集成。
 
 ## 快速开始

@@ -1,7 +1,5 @@
 # Query Filtering
-
 Generate type-safe query structs for filtering entities. Filtering enables pagination, search, and range queries with compile-time safety.
-
 ## Quick Start
 
 ```rust

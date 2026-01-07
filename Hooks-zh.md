@@ -1,13 +1,5 @@
 # 生命周期钩子
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Hooks-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-gray?style=for-the-badge)](Hooks-ru)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-gray?style=for-the-badge)](Hooks-ko)
-[![Español](https://img.shields.io/badge/🇪🇸_Español-gray?style=for-the-badge)](Hooks-es)
-[![中文](https://img.shields.io/badge/🇨🇳_中文-blue?style=for-the-badge)](#)
-
----
-
 在实体操作前后执行自定义逻辑。钩子支持验证、规范化、副作用和授权。
 
 ## 快速开始

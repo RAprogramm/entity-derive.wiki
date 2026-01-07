@@ -1,11 +1,5 @@
 # 엔티티 관계
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Relations-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-gray?style=for-the-badge)](Relations-ru)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-blue?style=for-the-badge)](#)
-
----
-
 `#[belongs_to]`와 `#[has_many]`를 사용하여 엔티티 간 관계를 정의합니다. 관계는 리포지토리에서 타입 안전 탐색 메서드를 생성합니다.
 
 ## 빠른 시작

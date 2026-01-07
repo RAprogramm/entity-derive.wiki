@@ -1,13 +1,5 @@
 # 查询过滤
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Filtering-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-gray?style=for-the-badge)](Filtering-ru)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-gray?style=for-the-badge)](Filtering-ko)
-[![Español](https://img.shields.io/badge/🇪🇸_Español-gray?style=for-the-badge)](Filtering-es)
-[![中文](https://img.shields.io/badge/🇨🇳_中文-blue?style=for-the-badge)](#)
-
----
-
 生成类型安全的查询结构体用于过滤实体。过滤支持分页、搜索和范围查询，具有编译时安全性。
 
 ## 快速开始

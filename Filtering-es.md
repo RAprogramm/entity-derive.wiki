@@ -1,13 +1,5 @@
 # Filtrado de Consultas
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Filtering-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-gray?style=for-the-badge)](Filtering-ru)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-gray?style=for-the-badge)](Filtering-ko)
-[![Español](https://img.shields.io/badge/🇪🇸_Español-blue?style=for-the-badge)](#)
-[![中文](https://img.shields.io/badge/🇨🇳_中文-gray?style=for-the-badge)](Filtering-zh)
-
----
-
 Genera estructuras de consulta type-safe para filtrar entidades. El filtrado permite paginación, búsqueda y consultas de rango con seguridad en tiempo de compilación.
 
 ## Inicio Rápido

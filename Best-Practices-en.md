@@ -1,7 +1,5 @@
 # Best Practices
-
 Guidelines for using `entity-derive` effectively in production.
-
 ## Entity Design
 
 ### Keep Entities Focused
@@ -74,8 +72,6 @@ pub email: String,
 pub bio: Option<String>,
 ```
 
----
-
 ## Security
 
 ### Always Use `#[field(skip)]` for Sensitive Data
@@ -134,8 +130,6 @@ pub struct AdminUser {
 }
 ```
 
----
-
 ## Performance
 
 ### Use `sql = "trait"` for Complex Queries
@@ -193,8 +187,6 @@ for post in &posts {
 // Good: Single query with join
 let posts_with_authors = pool.list_with_authors(100, 0).await?;  // 1 query
 ```
-
----
 
 ## Testing
 
@@ -267,8 +259,6 @@ fn test_update_request_is_partial() {
 }
 ```
 
----
-
 ## Project Organization
 
 ### Recommended Structure
@@ -316,8 +306,6 @@ pub use user::*;
 pub use session::*;
 pub use api_key::*;
 ```
-
----
 
 ## Common Mistakes
 
@@ -369,8 +357,6 @@ pub async fn create_user(pool: State<PgPool>, request: Json<CreateUserRequest>) 
     // All mixed together
 }
 ```
-
----
 
 ## Checklist
 

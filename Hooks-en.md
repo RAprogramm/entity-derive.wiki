@@ -1,7 +1,5 @@
 # Lifecycle Hooks
-
 Execute custom logic before and after entity operations. Hooks enable validation, normalization, side effects, and authorization.
-
 ## Quick Start
 
 ```rust

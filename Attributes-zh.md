@@ -1,13 +1,5 @@
 # 属性参考
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Attributes-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-gray?style=for-the-badge)](Attributes-ru)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-gray?style=for-the-badge)](Attributes-ko)
-[![Español](https://img.shields.io/badge/🇪🇸_Español-gray?style=for-the-badge)](Attributes-es)
-[![中文](https://img.shields.io/badge/🇨🇳_中文-blue?style=for-the-badge)](#)
-
----
-
 `entity-derive` 支持的所有属性完整指南。
 
 ## 实体级属性
@@ -47,8 +39,6 @@ pub struct User { /* ... */ }
 | `events` | 否 | `false` | 生成生命周期事件 |
 | `hooks` | 否 | `false` | 生成生命周期钩子trait |
 | `commands` | 否 | `false` | 启用CQRS命令模式 |
-
----
 
 ### `table`（必需）
 
@@ -241,8 +231,6 @@ pub trait UserHooks: Send + Sync {
 #[command(Deactivate, requires_id)]
 ```
 
----
-
 ## 字段级属性
 
 应用于单个字段。
@@ -397,8 +385,6 @@ pub struct User { /* ... */ }
 - `From<User>` 实现
 - `find_by_id_public()`、`find_by_id_admin()` 方法
 
----
-
 ## 命令属性
 
 通过 `#[command(...)]` 应用于实体级。
@@ -421,8 +407,6 @@ pub struct User { /* ... */ }
 | `#[command(Name, kind = "custom")]` | 提示：自定义操作 |
 
 详见 [[命令|Commands-zh]]。
-
----
 
 ## 完整示例
 
@@ -483,8 +467,6 @@ pub struct Post {
     pub updated_at: DateTime<Utc>,
 }
 ```
-
----
 
 ## 决策矩阵
 

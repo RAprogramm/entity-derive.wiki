@@ -1,13 +1,5 @@
 # 最佳实践
 
-[![English](https://img.shields.io/badge/🇬🇧_English-gray?style=for-the-badge)](Best-Practices-en)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-gray?style=for-the-badge)](Best-Practices-ru)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-gray?style=for-the-badge)](Best-Practices-ko)
-[![Español](https://img.shields.io/badge/🇪🇸_Español-gray?style=for-the-badge)](Best-Practices-es)
-[![中文](https://img.shields.io/badge/🇨🇳_中文-blue?style=for-the-badge)](#)
-
----
-
 在生产环境中有效使用 `entity-derive` 的指南。
 
 ## 实体设计
@@ -82,8 +74,6 @@ pub email: String,
 pub bio: Option<String>,
 ```
 
----
-
 ## 安全性
 
 ### 始终对敏感数据使用 `#[field(skip)]`
@@ -142,8 +132,6 @@ pub struct AdminUser {
 }
 ```
 
----
-
 ## 性能
 
 ### 对复杂查询使用 `sql = "trait"`
@@ -201,8 +189,6 @@ for post in &posts {
 // 好：单次带join的查询
 let posts_with_authors = pool.list_with_authors(100, 0).await?;  // 1次查询
 ```
-
----
 
 ## 测试
 
@@ -275,8 +261,6 @@ fn test_update_request_is_partial() {
 }
 ```
 
----
-
 ## 项目组织
 
 ### 推荐结构
@@ -324,8 +308,6 @@ pub use user::*;
 pub use session::*;
 pub use api_key::*;
 ```
-
----
 
 ## 常见错误
 
@@ -377,8 +359,6 @@ pub async fn create_user(pool: State<PgPool>, request: Json<CreateUserRequest>) 
     // 全部混在一起
 }
 ```
-
----
 
 ## 检查清单
 
