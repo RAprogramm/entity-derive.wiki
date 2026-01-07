@@ -405,11 +405,4 @@ La única forma de trabajar con `password_hash` — directamente a través de la
 
 ---
 
-### 🌐 Cambiar Idioma
-
-[🇬🇧 English](Home-en) • [🇷🇺 Русский](Home-ru) • [🇰🇷 한국어](Home-ko) • [🇪🇸 Español](#) • [🇨🇳 中文](Home-zh)
-
----
-
-
 </div>

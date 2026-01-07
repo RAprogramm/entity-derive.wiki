@@ -405,11 +405,4 @@ The only way to work with `password_hash` — directly through entity in code. L
 
 ---
 
-### 🌐 Switch Language
-
-[🇬🇧 English](#) • [🇷🇺 Русский](Главная) • [🇰🇷 한국어](홈) • [🇪🇸 Español](Inicio) • [🇨🇳 中文](首页)
-
----
-
-
 </div>
