@@ -1,5 +1,3 @@
-# Ejemplos del Mundo Real
-
 Ejemplos prácticos para casos de uso comunes.
 
 ## Gestión de Usuarios

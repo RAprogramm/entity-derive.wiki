@@ -1,5 +1,3 @@
-# Eventos del Ciclo de Vida
-
 Genera eventos de dominio para cambios en el ciclo de vida de entidades. Los eventos permiten registro de auditoría, event sourcing e integración con colas de mensajes.
 
 ## Inicio Rápido

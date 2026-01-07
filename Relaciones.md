@@ -1,5 +1,3 @@
-# Relaciones de Entidad
-
 Define relaciones entre entidades usando `#[belongs_to]` y `#[has_many]`. Las relaciones generan métodos de navegación type-safe en repositorios.
 
 ## Inicio Rápido

@@ -1,5 +1,3 @@
-# Hooks del Ciclo de Vida
-
 Ejecuta lógica personalizada antes y después de operaciones de entidad. Los hooks permiten validación, normalización, efectos secundarios y autorización.
 
 ## Inicio Rápido

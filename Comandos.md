@@ -1,5 +1,3 @@
-# Comandos CQRS
-
 Define comandos orientados al negocio en lugar de CRUD genérico. Los comandos traen el lenguaje del dominio a tu API y habilitan el patrón Command Query Responsibility Segregation (CQRS).
 
 ## Inicio Rápido

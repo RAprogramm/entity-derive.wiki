@@ -1,5 +1,3 @@
-# Integración con Frameworks Web
-
 Cómo usar `entity-derive` con frameworks web populares de Rust.
 
 ## Axum

@@ -1,5 +1,3 @@
-# Transacciones
-
 Transacciones multi-entidad con tipado seguro y commit/rollback automatico.
 
 ## Que son las transacciones?

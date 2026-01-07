@@ -1,5 +1,3 @@
-# Mejores Prácticas
-
 Guías para usar `entity-derive` efectivamente en producción.
 
 ## Diseño de Entidades

@@ -1,5 +1,3 @@
-# Web框架集成
-
 如何在流行的Rust Web框架中使用 `entity-derive`。
 
 ## Axum

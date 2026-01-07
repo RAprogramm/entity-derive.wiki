@@ -1,5 +1,3 @@
-# Consultas SQL Personalizadas
-
 Cuando el SQL generado automáticamente no es suficiente, usa `sql = "trait"` para control total.
 
 ## Cuándo Usar SQL Personalizado

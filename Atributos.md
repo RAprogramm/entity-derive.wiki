@@ -1,5 +1,3 @@
-# Referencia de Atributos
-
 Guía completa de todos los atributos soportados por `entity-derive`.
 
 ## Atributos a Nivel de Entidad

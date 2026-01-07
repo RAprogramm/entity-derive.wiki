@@ -1,5 +1,3 @@
-# Filtrado de Consultas
-
 Genera estructuras de consulta type-safe para filtrar entidades. El filtrado permite paginación, búsqueda y consultas de rango con seguridad en tiempo de compilación.
 
 ## Inicio Rápido
