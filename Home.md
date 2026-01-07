@@ -41,13 +41,3 @@
 | [Custom SQL](Custom-SQL-en) | [Кастомный SQL](Custom-SQL-ru) | [커스텀 SQL](Custom-SQL-ko) | [SQL Personalizado](Custom-SQL-es) | [自定义SQL](Custom-SQL-zh) |
 | [Web Frameworks](Web-Frameworks-en) | [Веб-фреймворки](Web-Frameworks-ru) | [웹 프레임워크](Web-Frameworks-ko) | [Frameworks Web](Web-Frameworks-es) | [Web框架](Web-Frameworks-zh) |
 | [Best Practices](Best-Practices-en) | [Лучшие практики](Best-Practices-ru) | [모범 사례](Best-Practices-ko) | [Mejores Prácticas](Best-Practices-es) | [最佳实践](Best-Practices-zh) |
-
----
-
-<div align="center">
-
-[![Crates.io](https://img.shields.io/crates/v/entity-derive.svg?style=flat-square)](https://crates.io/crates/entity-derive)
-[![Documentation](https://img.shields.io/docsrs/entity-derive?style=flat-square)](https://docs.rs/entity-derive)
-[![License](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](https://github.com/RAprogramm/entity-derive/blob/main/LICENSES/MIT.txt)
-
-</div>
