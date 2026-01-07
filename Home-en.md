@@ -5,10 +5,10 @@
 > One macro to rule them all
 
 [![English](https://img.shields.io/badge/🇬🇧_English-blue?style=for-the-badge)](#)
-[![Русский](https://img.shields.io/badge/🇷🇺_Русский-gray?style=for-the-badge)](Home-ru)
-[![한국어](https://img.shields.io/badge/🇰🇷_한국어-gray?style=for-the-badge)](Home-ko)
-[![Español](https://img.shields.io/badge/🇪🇸_Español-gray?style=for-the-badge)](Home-es)
-[![中文](https://img.shields.io/badge/🇨🇳_中文-gray?style=for-the-badge)](Home-zh)
+[![Русский](https://img.shields.io/badge/🇷🇺_Русский-gray?style=for-the-badge)](Главная)
+[![한국어](https://img.shields.io/badge/🇰🇷_한국어-gray?style=for-the-badge)](홈)
+[![Español](https://img.shields.io/badge/🇪🇸_Español-gray?style=for-the-badge)](Inicio)
+[![中文](https://img.shields.io/badge/🇨🇳_中文-gray?style=for-the-badge)](首页)
 
 </div>
 
@@ -407,7 +407,7 @@ The only way to work with `password_hash` — directly through entity in code. L
 
 ### 🌐 Switch Language
 
-[🇬🇧 English](#) • [🇷🇺 Русский](Home-ru) • [🇰🇷 한국어](Home-ko) • [🇪🇸 Español](Home-es) • [🇨🇳 中文](Home-zh)
+[🇬🇧 English](#) • [🇷🇺 Русский](Главная) • [🇰🇷 한국어](홈) • [🇪🇸 Español](Inicio) • [🇨🇳 中文](首页)
 
 ---
 
