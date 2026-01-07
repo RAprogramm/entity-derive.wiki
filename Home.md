@@ -35,6 +35,7 @@
 | [Streams](Streams-en) | [Потоки](Streams-ru) | [스트림](Streams-ko) | [Streams](Streams-es) | [流](Streams-zh) |
 | [Hooks](Hooks-en) | [Хуки](Hooks-ru) | [훅](Hooks-ko) | [Hooks](Hooks-es) | [钩子](Hooks-zh) |
 | [Commands](Commands-en) | [Команды](Commands-ru) | [커맨드](Commands-ko) | [Comandos](Commands-es) | [命令](Commands-zh) |
+| [Transactions](Transactions-en) | [Транзакции](Transactions-ru) | [트랜잭션](Transactions-ko) | [Transacciones](Transactions-es) | [事务](Transactions-zh) |
 | [Filtering](Filtering-en) | [Фильтрация](Filtering-ru) | [필터링](Filtering-ko) | [Filtrado](Filtering-es) | [过滤](Filtering-zh) |
 | [Relations](Relations-en) | [Связи](Relations-ru) | [관계](Relations-ko) | [Relaciones](Relations-es) | [关系](Relations-zh) |
 | [Examples](Examples-en) | [Примеры](Examples-ru) | [예제](Examples-ko) | [Ejemplos](Examples-es) | [案例](Examples-zh) |

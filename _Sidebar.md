@@ -19,6 +19,7 @@
 - [Streams](https://github.com/RAprogramm/entity-derive/wiki/Streams-en)
 - [Hooks](https://github.com/RAprogramm/entity-derive/wiki/Hooks-en)
 - [Commands](https://github.com/RAprogramm/entity-derive/wiki/Commands-en)
+- [Transactions](https://github.com/RAprogramm/entity-derive/wiki/Transactions-en)
 
 **Advanced**
 - [Custom SQL](https://github.com/RAprogramm/entity-derive/wiki/Custom-SQL-en)
@@ -42,6 +43,7 @@
 - [Потоки](https://github.com/RAprogramm/entity-derive/wiki/Streams-ru)
 - [Хуки](https://github.com/RAprogramm/entity-derive/wiki/Hooks-ru)
 - [Команды](https://github.com/RAprogramm/entity-derive/wiki/Commands-ru)
+- [Транзакции](https://github.com/RAprogramm/entity-derive/wiki/Transactions-ru)
 
 **Продвинутое**
 - [Кастомный SQL](https://github.com/RAprogramm/entity-derive/wiki/Custom-SQL-ru)
@@ -65,6 +67,7 @@
 - [스트림](https://github.com/RAprogramm/entity-derive/wiki/Streams-ko)
 - [훅](https://github.com/RAprogramm/entity-derive/wiki/Hooks-ko)
 - [커맨드](https://github.com/RAprogramm/entity-derive/wiki/Commands-ko)
+- [트랜잭션](https://github.com/RAprogramm/entity-derive/wiki/Transactions-ko)
 
 **고급**
 - [커스텀 SQL](https://github.com/RAprogramm/entity-derive/wiki/Custom-SQL-ko)
@@ -88,6 +91,7 @@
 - [Streams](https://github.com/RAprogramm/entity-derive/wiki/Streams-es)
 - [Hooks](https://github.com/RAprogramm/entity-derive/wiki/Hooks-es)
 - [Comandos](https://github.com/RAprogramm/entity-derive/wiki/Commands-es)
+- [Transacciones](https://github.com/RAprogramm/entity-derive/wiki/Transactions-es)
 
 **Avanzado**
 - [SQL Personalizado](https://github.com/RAprogramm/entity-derive/wiki/Custom-SQL-es)
@@ -111,6 +115,7 @@
 - [流](https://github.com/RAprogramm/entity-derive/wiki/Streams-zh)
 - [钩子](https://github.com/RAprogramm/entity-derive/wiki/Hooks-zh)
 - [命令](https://github.com/RAprogramm/entity-derive/wiki/Commands-zh)
+- [事务](https://github.com/RAprogramm/entity-derive/wiki/Transactions-zh)
 
 **高级**
 - [自定义SQL](https://github.com/RAprogramm/entity-derive/wiki/Custom-SQL-zh)
