@@ -1,5 +1,139 @@
 # Web Framework Integration
 How to use `entity-derive` with popular Rust web frameworks.
+
+## Auto-Generated Handlers (Recommended)
+
+The easiest way to create REST APIs is to use the `api(handlers)` attribute which automatically generates all CRUD handlers, router, and OpenAPI documentation.
+
+### Full CRUD API
+
+```rust
+use entity_derive::Entity;
+use uuid::Uuid;
+use chrono::{DateTime, Utc};
+
+#[derive(Debug, Clone, Entity)]
+#[entity(
+    table = "users",
+    schema = "public",
+    api(
+        tag = "Users",
+        security = "cookie",     // or "bearer", "api_key"
+        handlers,                // generates all 5 CRUD handlers
+        title = "User Service API",
+        description = "RESTful API for user management",
+        api_version = "1.0.0"
+    )
+)]
+pub struct User {
+    #[id]
+    pub id: Uuid,
+
+    #[field(create, update, response)]
+    pub name: String,
+
+    #[field(create, update, response)]
+    pub email: String,
+
+    #[field(create, skip)]  // create-only, not in response
+    pub password_hash: String,
+
+    #[field(response)]
+    #[auto]
+    pub created_at: DateTime<Utc>,
+}
+
+// This generates:
+// - create_user() - POST /users
+// - get_user() - GET /users/{id}
+// - update_user() - PATCH /users/{id}
+// - delete_user() - DELETE /users/{id}
+// - list_user() - GET /users
+// - user_router() - axum Router with all routes
+// - UserApi - OpenAPI documentation struct
+```
+
+### Usage with Axum
+
+```rust
+use std::sync::Arc;
+use axum::Router;
+use sqlx::PgPool;
+use utoipa::OpenApi;
+use utoipa_swagger_ui::SwaggerUi;
+
+fn app(pool: Arc<PgPool>) -> Router {
+    Router::new()
+        .merge(user_router::<PgPool>())
+        .merge(SwaggerUi::new("/swagger-ui")
+            .url("/api-docs/openapi.json", UserApi::openapi()))
+        .with_state(pool)
+}
+```
+
+### Selective Handlers
+
+Generate only specific handlers using `handlers(...)`:
+
+```rust
+// Read-only API (no create, update, delete)
+#[entity(api(tag = "Products", handlers(get, list)))]
+
+// Create-only API
+#[entity(api(tag = "Orders", handlers(create)))]
+
+// No delete allowed
+#[entity(api(tag = "Users", handlers(create, get, update, list)))]
+```
+
+| Syntax | Generated Handlers | OpenAPI Schemas |
+|--------|-------------------|-----------------|
+| `handlers` | create, get, update, delete, list | Response, Create, Update |
+| `handlers(get, list)` | get, list | Response |
+| `handlers(create, get)` | create, get | Response, Create |
+
+### OpenAPI Info Configuration
+
+```rust
+#[entity(api(
+    tag = "Users",
+    handlers,
+    // OpenAPI Info
+    title = "My API",
+    description = "API description with **markdown** support",
+    api_version = "1.0.0",
+    // License
+    license = "MIT",
+    license_url = "https://opensource.org/licenses/MIT",
+    // Contact
+    contact_name = "API Support",
+    contact_email = "support@example.com",
+    contact_url = "https://example.com/support"
+))]
+```
+
+### Security Options
+
+```rust
+// Cookie-based auth (JWT in httpOnly cookie)
+#[entity(api(tag = "Users", security = "cookie", handlers))]
+
+// Bearer token auth
+#[entity(api(tag = "Users", security = "bearer", handlers))]
+
+// API key in header
+#[entity(api(tag = "Users", security = "api_key", handlers))]
+
+// No authentication
+#[entity(api(tag = "Public", handlers))]
+```
+
+---
+
+## Manual Handlers
+
+For more control, you can write handlers manually using the generated DTOs and repository trait.
+
 ## Axum
 
 ### Project Structure
