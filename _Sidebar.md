@@ -1,6 +1,6 @@
 ## 🌐 Language
 
-[🇬🇧 English](https://github.com/RAprogramm/entity-derive/wiki/Home-en) | [🇷🇺 Русский](https://github.com/RAprogramm/entity-derive/wiki/Home-ru) | [🇰🇷 한국어](https://github.com/RAprogramm/entity-derive/wiki/Home-ko) | [🇪🇸 Español](https://github.com/RAprogramm/entity-derive/wiki/Home-es) | [🇨🇳 中文](https://github.com/RAprogramm/entity-derive/wiki/Home-zh)
+[🇬🇧 English](https://github.com/RAprogramm/entity-derive/wiki/Home-en) | [🇷🇺 Русский](https://github.com/RAprogramm/entity-derive/wiki/Главная) | [🇰🇷 한국어](https://github.com/RAprogramm/entity-derive/wiki/홈) | [🇪🇸 Español](https://github.com/RAprogramm/entity-derive/wiki/Inicio) | [🇨🇳 中文](https://github.com/RAprogramm/entity-derive/wiki/首页)
 
 ---
 
@@ -30,97 +30,97 @@
 
 ## 🇷🇺 Русский
 
-**[Главная](https://github.com/RAprogramm/entity-derive/wiki/Home-ru)**
+**[Главная](https://github.com/RAprogramm/entity-derive/wiki/Главная)**
 
 **Начало работы**
-- [Атрибуты](https://github.com/RAprogramm/entity-derive/wiki/Attributes-ru)
-- [Примеры](https://github.com/RAprogramm/entity-derive/wiki/Examples-ru)
+- [Атрибуты](https://github.com/RAprogramm/entity-derive/wiki/Атрибуты)
+- [Примеры](https://github.com/RAprogramm/entity-derive/wiki/Примеры)
 
 **Возможности**
-- [Фильтрация](https://github.com/RAprogramm/entity-derive/wiki/Filtering-ru)
-- [Связи](https://github.com/RAprogramm/entity-derive/wiki/Relations-ru)
-- [События](https://github.com/RAprogramm/entity-derive/wiki/Events-ru)
-- [Потоки](https://github.com/RAprogramm/entity-derive/wiki/Streams-ru)
-- [Хуки](https://github.com/RAprogramm/entity-derive/wiki/Hooks-ru)
-- [Команды](https://github.com/RAprogramm/entity-derive/wiki/Commands-ru)
-- [Транзакции](https://github.com/RAprogramm/entity-derive/wiki/Transactions-ru)
+- [Фильтрация](https://github.com/RAprogramm/entity-derive/wiki/Фильтрация)
+- [Связи](https://github.com/RAprogramm/entity-derive/wiki/Связи)
+- [События](https://github.com/RAprogramm/entity-derive/wiki/События)
+- [Потоки](https://github.com/RAprogramm/entity-derive/wiki/Потоки)
+- [Хуки](https://github.com/RAprogramm/entity-derive/wiki/Хуки)
+- [Команды](https://github.com/RAprogramm/entity-derive/wiki/Команды)
+- [Транзакции](https://github.com/RAprogramm/entity-derive/wiki/Транзакции)
 
 **Продвинутое**
-- [Кастомный SQL](https://github.com/RAprogramm/entity-derive/wiki/Custom-SQL-ru)
-- [Веб-фреймворки](https://github.com/RAprogramm/entity-derive/wiki/Web-Frameworks-ru)
-- [Лучшие практики](https://github.com/RAprogramm/entity-derive/wiki/Best-Practices-ru)
+- [Кастомный SQL](https://github.com/RAprogramm/entity-derive/wiki/Кастомный-SQL)
+- [Веб-фреймворки](https://github.com/RAprogramm/entity-derive/wiki/Веб-фреймворки)
+- [Лучшие практики](https://github.com/RAprogramm/entity-derive/wiki/Лучшие-практики)
 
 ---
 
 ## 🇰🇷 한국어
 
-**[홈](https://github.com/RAprogramm/entity-derive/wiki/Home-ko)**
+**[홈](https://github.com/RAprogramm/entity-derive/wiki/홈)**
 
 **시작하기**
-- [속성](https://github.com/RAprogramm/entity-derive/wiki/Attributes-ko)
-- [예제](https://github.com/RAprogramm/entity-derive/wiki/Examples-ko)
+- [속성](https://github.com/RAprogramm/entity-derive/wiki/속성)
+- [예제](https://github.com/RAprogramm/entity-derive/wiki/예제)
 
 **기능**
-- [필터링](https://github.com/RAprogramm/entity-derive/wiki/Filtering-ko)
-- [관계](https://github.com/RAprogramm/entity-derive/wiki/Relations-ko)
-- [이벤트](https://github.com/RAprogramm/entity-derive/wiki/Events-ko)
-- [스트림](https://github.com/RAprogramm/entity-derive/wiki/Streams-ko)
-- [훅](https://github.com/RAprogramm/entity-derive/wiki/Hooks-ko)
-- [커맨드](https://github.com/RAprogramm/entity-derive/wiki/Commands-ko)
-- [트랜잭션](https://github.com/RAprogramm/entity-derive/wiki/Transactions-ko)
+- [필터링](https://github.com/RAprogramm/entity-derive/wiki/필터링)
+- [관계](https://github.com/RAprogramm/entity-derive/wiki/관계)
+- [이벤트](https://github.com/RAprogramm/entity-derive/wiki/이벤트)
+- [스트림](https://github.com/RAprogramm/entity-derive/wiki/스트림)
+- [훅](https://github.com/RAprogramm/entity-derive/wiki/훅)
+- [커맨드](https://github.com/RAprogramm/entity-derive/wiki/커맨드)
+- [트랜잭션](https://github.com/RAprogramm/entity-derive/wiki/트랜잭션)
 
 **고급**
-- [커스텀 SQL](https://github.com/RAprogramm/entity-derive/wiki/Custom-SQL-ko)
-- [웹 프레임워크](https://github.com/RAprogramm/entity-derive/wiki/Web-Frameworks-ko)
-- [모범 사례](https://github.com/RAprogramm/entity-derive/wiki/Best-Practices-ko)
+- [커스텀 SQL](https://github.com/RAprogramm/entity-derive/wiki/커스텀-SQL)
+- [웹 프레임워크](https://github.com/RAprogramm/entity-derive/wiki/웹-프레임워크)
+- [모범 사례](https://github.com/RAprogramm/entity-derive/wiki/모범-사례)
 
 ---
 
 ## 🇪🇸 Español
 
-**[Inicio](https://github.com/RAprogramm/entity-derive/wiki/Home-es)**
+**[Inicio](https://github.com/RAprogramm/entity-derive/wiki/Inicio)**
 
 **Comenzando**
-- [Atributos](https://github.com/RAprogramm/entity-derive/wiki/Attributes-es)
-- [Ejemplos](https://github.com/RAprogramm/entity-derive/wiki/Examples-es)
+- [Atributos](https://github.com/RAprogramm/entity-derive/wiki/Atributos)
+- [Ejemplos](https://github.com/RAprogramm/entity-derive/wiki/Ejemplos)
 
 **Características**
-- [Filtrado](https://github.com/RAprogramm/entity-derive/wiki/Filtering-es)
-- [Relaciones](https://github.com/RAprogramm/entity-derive/wiki/Relations-es)
-- [Eventos](https://github.com/RAprogramm/entity-derive/wiki/Events-es)
-- [Streams](https://github.com/RAprogramm/entity-derive/wiki/Streams-es)
-- [Hooks](https://github.com/RAprogramm/entity-derive/wiki/Hooks-es)
-- [Comandos](https://github.com/RAprogramm/entity-derive/wiki/Commands-es)
-- [Transacciones](https://github.com/RAprogramm/entity-derive/wiki/Transactions-es)
+- [Filtrado](https://github.com/RAprogramm/entity-derive/wiki/Filtrado)
+- [Relaciones](https://github.com/RAprogramm/entity-derive/wiki/Relaciones)
+- [Eventos](https://github.com/RAprogramm/entity-derive/wiki/Eventos)
+- [Streams](https://github.com/RAprogramm/entity-derive/wiki/Flujos)
+- [Hooks](https://github.com/RAprogramm/entity-derive/wiki/Ganchos)
+- [Comandos](https://github.com/RAprogramm/entity-derive/wiki/Comandos)
+- [Transacciones](https://github.com/RAprogramm/entity-derive/wiki/Transacciones)
 
 **Avanzado**
-- [SQL Personalizado](https://github.com/RAprogramm/entity-derive/wiki/Custom-SQL-es)
-- [Frameworks Web](https://github.com/RAprogramm/entity-derive/wiki/Web-Frameworks-es)
-- [Mejores Prácticas](https://github.com/RAprogramm/entity-derive/wiki/Best-Practices-es)
+- [SQL Personalizado](https://github.com/RAprogramm/entity-derive/wiki/SQL-Personalizado)
+- [Frameworks Web](https://github.com/RAprogramm/entity-derive/wiki/Frameworks-Web)
+- [Mejores Prácticas](https://github.com/RAprogramm/entity-derive/wiki/Mejores-Prácticas)
 
 ---
 
 ## 🇨🇳 中文
 
-**[首页](https://github.com/RAprogramm/entity-derive/wiki/Home-zh)**
+**[首页](https://github.com/RAprogramm/entity-derive/wiki/首页)**
 
 **入门**
-- [属性](https://github.com/RAprogramm/entity-derive/wiki/Attributes-zh)
-- [案例](https://github.com/RAprogramm/entity-derive/wiki/Examples-zh)
+- [属性](https://github.com/RAprogramm/entity-derive/wiki/属性)
+- [案例](https://github.com/RAprogramm/entity-derive/wiki/案例)
 
 **功能**
-- [过滤](https://github.com/RAprogramm/entity-derive/wiki/Filtering-zh)
-- [关系](https://github.com/RAprogramm/entity-derive/wiki/Relations-zh)
-- [事件](https://github.com/RAprogramm/entity-derive/wiki/Events-zh)
-- [流](https://github.com/RAprogramm/entity-derive/wiki/Streams-zh)
-- [钩子](https://github.com/RAprogramm/entity-derive/wiki/Hooks-zh)
-- [命令](https://github.com/RAprogramm/entity-derive/wiki/Commands-zh)
-- [事务](https://github.com/RAprogramm/entity-derive/wiki/Transactions-zh)
+- [过滤](https://github.com/RAprogramm/entity-derive/wiki/过滤)
+- [关系](https://github.com/RAprogramm/entity-derive/wiki/关系)
+- [事件](https://github.com/RAprogramm/entity-derive/wiki/事件)
+- [流](https://github.com/RAprogramm/entity-derive/wiki/流)
+- [钩子](https://github.com/RAprogramm/entity-derive/wiki/钩子)
+- [命令](https://github.com/RAprogramm/entity-derive/wiki/命令)
+- [事务](https://github.com/RAprogramm/entity-derive/wiki/事务)
 
 **高级**
-- [自定义SQL](https://github.com/RAprogramm/entity-derive/wiki/Custom-SQL-zh)
-- [Web框架](https://github.com/RAprogramm/entity-derive/wiki/Web-Frameworks-zh)
-- [最佳实践](https://github.com/RAprogramm/entity-derive/wiki/Best-Practices-zh)
+- [自定义SQL](https://github.com/RAprogramm/entity-derive/wiki/自定义SQL)
+- [Web框架](https://github.com/RAprogramm/entity-derive/wiki/Web框架)
+- [最佳实践](https://github.com/RAprogramm/entity-derive/wiki/最佳实践)
 
 ---
 
