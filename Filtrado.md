@@ -370,3 +370,35 @@ impl ProductQueryExt for PgPool {
 - [[Atributos|Atributos]] — Referencia completa de atributos
 - [[SQL Personalizado|SQL-Personalizado]] — Consultas personalizadas complejas
 - [[Relaciones|Relaciones]] — Filtrado con relaciones
+
+## Ordenación y paginación keyset
+
+Marca las columnas ordenables con `#[sort]`: la estructura Query obtiene un selector con lista blanca `{Entity}SortField` (una variante `Asc`/`Desc` por columna, JSON en `snake_case`), de modo que la entrada del usuario nunca puede inyectar SQL. Cada repositorio también obtiene paginación keyset `list_after`: con ids UUIDv7 el recorrido por id es cronológicamente estable y no se degrada en páginas profundas, a diferencia de OFFSET.
+
+```rust
+#[derive(Entity)]
+#[entity(table = "posts")]
+pub struct Post {
+    #[id]
+    pub id: Uuid,
+
+    #[field(create, update, response)]
+    #[sort]
+    #[filter(like)]
+    pub title: String,
+
+    #[field(create, response)]
+    #[sort]
+    pub views: i64,
+}
+
+let query = PostQuery {
+    sort: Some(PostSortField::ViewsDesc),
+    limit: Some(20),
+    ..Default::default()
+};
+let top: Vec<Post> = pool.query(query).await?;
+
+let page: Vec<Post> = pool.list_after(None, 20).await?;
+let next: Vec<Post> = pool.list_after(page.last().map(|p| p.id), 20).await?;
+```
