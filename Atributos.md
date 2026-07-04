@@ -34,6 +34,7 @@ pub struct User { /* ... */ }
 | `soft_delete` | No | `false` | Habilitar borrado lógico |
 | `returning` | No | `"full"` | Modo de cláusula RETURNING |
 | `upsert(...)` | No | — | Genera un método upsert con `INSERT ... ON CONFLICT` |
+| `api(guard = "...")` | No | — | Guard `FromRequestParts` aplicado en los handlers generados |
 | `error` | No | `sqlx::Error` | Tipo de error personalizado |
 | `events` | No | `false` | Generar eventos de ciclo de vida |
 | `hooks` | No | `false` | Generar trait de hooks |
@@ -182,6 +183,29 @@ pub struct User {
 - `action = "update"` necesita al menos una columna actualizable fuera del conflicto
 
 Con `streams` habilitado, upsert publica una notificación `Created` por cada fila devuelta.
+
+### `api(guard = "...")` (opcional)
+
+Aplica autenticación en los handlers generados. `security = "..."` solo documenta la autenticación en OpenAPI; `guard` inyecta un extractor axum (`FromRequestParts`) como primer argumento de cada handler CRUD y de comandos generado — una extracción fallida rechaza la petición antes de ejecutar el cuerpo del handler.
+
+```rust
+pub struct RequireAuth;
+
+impl<S: Send + Sync> FromRequestParts<S> for RequireAuth {
+    type Rejection = StatusCode;
+    async fn from_request_parts(parts: &mut Parts, _: &S) -> Result<Self, Self::Rejection> {
+        parts.headers.contains_key("authorization")
+            .then_some(Self)
+            .ok_or(StatusCode::UNAUTHORIZED)
+    }
+}
+
+#[derive(Entity)]
+#[entity(table = "users", api(tag = "Users", handlers, guard = "RequireAuth", guard(list = "none")))]
+pub struct User { /* ... */ }
+```
+
+Overrides por operación: `guard(create = "Admin", list = "none", ...)` con operaciones `create`, `get`, `update`, `delete`, `list`, `commands`; el literal `"none"` desactiva el guard. Los comandos en `public = [...]` nunca reciben guard.
 
 ### `error` (opcional)
 
