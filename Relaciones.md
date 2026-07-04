@@ -374,3 +374,25 @@ let posts = pool.query(query).await?;
 - [[Filtrado|Filtrado]] — Filtrado de consultas
 - [[SQL Personalizado|SQL-Personalizado]] — Joins y consultas complejas
 - [[Mejores Prácticas|Mejores-Prácticas]] — Consejos de rendimiento
+
+### has_many through (muchos-a-muchos)
+
+Declara la tabla de unión con `through` y el repositorio obtiene una consulta con JOIN más gestión de vínculos; `migrations` emite `MIGRATION_JUNCTIONS` (clave primaria compuesta sobre ambas claves foráneas, `ON DELETE CASCADE` en ambos lados).
+
+```rust
+#[derive(Entity)]
+#[entity(table = "teams", migrations)]
+#[has_many(User, through = "team_members")]
+pub struct Team { /* ... */ }
+
+for ddl in Team::MIGRATION_JUNCTIONS {
+    sqlx::query(ddl).execute(&pool).await?;
+}
+
+pool.add_user(team_id, user_id).await?;
+let members: Vec<User> = pool.find_users(team_id).await?;
+let linked = pool.has_user(team_id, user_id).await?;
+let removed = pool.remove_user(team_id, user_id).await?;
+```
+
+Métodos generados: `find_users` (INNER JOIN), `add_user` (idempotente, `ON CONFLICT DO NOTHING`), `remove_user` (`false` si no estaba vinculado), `has_user` (`SELECT EXISTS`).

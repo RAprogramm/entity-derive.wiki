@@ -132,6 +132,28 @@ pub struct User {
 - `find_posts(user_id)` → `Vec<Post>`
 - `find_comments(user_id)` → `Vec<Comment>`
 
+### has_many through (Many-to-Many)
+
+Declare the junction table with `through` and the repository gains a JOIN-backed lookup plus link management; `migrations` emits `MIGRATION_JUNCTIONS` (composite primary key over both foreign keys, `ON DELETE CASCADE` on each side).
+
+```rust
+#[derive(Entity)]
+#[entity(table = "teams", migrations)]
+#[has_many(User, through = "team_members")]
+pub struct Team { /* ... */ }
+
+for ddl in Team::MIGRATION_JUNCTIONS {
+    sqlx::query(ddl).execute(&pool).await?;
+}
+
+pool.add_user(team_id, user_id).await?;
+let members: Vec<User> = pool.find_users(team_id).await?;
+let linked = pool.has_user(team_id, user_id).await?;
+let removed = pool.remove_user(team_id, user_id).await?;
+```
+
+Generated methods: `find_users` (INNER JOIN), `add_user` (idempotent, `ON CONFLICT DO NOTHING`), `remove_user` (`false` when not linked), `has_user` (`SELECT EXISTS`).
+
 ## Usage Examples
 
 ### Loading Related Data
