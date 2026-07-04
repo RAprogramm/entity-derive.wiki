@@ -34,6 +34,7 @@ pub struct User { /* ... */ }
 | `uuid` | No | `"v7"` | UUID version for ID generation |
 | `soft_delete` | No | `false` | Enable soft delete |
 | `returning` | No | `"full"` | RETURNING clause mode |
+| `upsert(...)` | No | — | Generate `INSERT ... ON CONFLICT` upsert method |
 | `error` | No | `sqlx::Error` | Custom error type |
 | `events` | No | `false` | Generate lifecycle events |
 | `hooks` | No | `false` | Generate lifecycle hooks trait |
@@ -147,6 +148,42 @@ Control what data is fetched back after INSERT/UPDATE. Default: `"full"`.
 #[entity(table = "users", returning = "full")]             // Get DB-generated values
 #[entity(table = "events", returning = "id, created_at")]  // Custom columns
 ```
+
+### `upsert(...)` (optional)
+
+Generate an `upsert` repository method backed by `INSERT ... ON CONFLICT`.
+
+```rust
+#[derive(Entity)]
+#[entity(table = "users", upsert(conflict = "email"))]
+pub struct User {
+    #[id]
+    pub id: Uuid,
+
+    #[field(create, response)]
+    #[column(unique)]
+    pub email: String,
+
+    #[field(create, update, response)]
+    pub name: String,
+}
+```
+
+| Option | Required | Default | Description |
+|--------|----------|---------|-------------|
+| `conflict` | Yes | — | Comma-separated conflict target columns |
+| `action` | No | `"update"` | `"update"` (DO UPDATE) or `"nothing"` (DO NOTHING) |
+
+**Generated:**
+- `action = "update"` → `async fn upsert(&self, dto: CreateUserRequest) -> Result<User, Error>` — overwrites all non-conflict columns (`DO UPDATE SET col = EXCLUDED.col`) and returns the persisted row
+- `action = "nothing"` → `async fn upsert(&self, dto: CreateUserRequest) -> Result<Option<User>, Error>` — keeps the existing row untouched; `None` means a conflicting row already existed
+
+**Compile-time validation:**
+- conflict columns must exist and carry a uniqueness guarantee (`#[id]`, `#[column(unique)]` or a matching `unique_index(...)`)
+- requires `returning = "full"` (the default)
+- `action = "update"` needs at least one non-conflict updatable column
+
+With `streams` enabled, upsert publishes a `Created` notification for every row it returns.
 
 ### `error` (optional)
 

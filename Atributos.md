@@ -33,6 +33,7 @@ pub struct User { /* ... */ }
 | `uuid` | No | `"v7"` | Versión UUID para generación de ID |
 | `soft_delete` | No | `false` | Habilitar borrado lógico |
 | `returning` | No | `"full"` | Modo de cláusula RETURNING |
+| `upsert(...)` | No | — | Genera un método upsert con `INSERT ... ON CONFLICT` |
 | `error` | No | `sqlx::Error` | Tipo de error personalizado |
 | `events` | No | `false` | Generar eventos de ciclo de vida |
 | `hooks` | No | `false` | Generar trait de hooks |
@@ -145,6 +146,42 @@ Controla qué datos se obtienen después de INSERT/UPDATE. Por defecto: `"full"`
 #[entity(table = "users", returning = "full")]             // Obtener valores generados
 #[entity(table = "events", returning = "id, created_at")]  // Columnas personalizadas
 ```
+
+### `upsert(...)` (opcional)
+
+Genera un método `upsert` del repositorio basado en `INSERT ... ON CONFLICT`.
+
+```rust
+#[derive(Entity)]
+#[entity(table = "users", upsert(conflict = "email"))]
+pub struct User {
+    #[id]
+    pub id: Uuid,
+
+    #[field(create, response)]
+    #[column(unique)]
+    pub email: String,
+
+    #[field(create, update, response)]
+    pub name: String,
+}
+```
+
+| Opción | Requerida | Por defecto | Descripción |
+|--------|-----------|-------------|-------------|
+| `conflict` | Sí | — | Columnas de conflicto separadas por comas |
+| `action` | No | `"update"` | `"update"` (DO UPDATE) o `"nothing"` (DO NOTHING) |
+
+**Generado:**
+- `action = "update"` → `async fn upsert(&self, dto: CreateUserRequest) -> Result<User, Error>` — sobrescribe todas las columnas no conflictivas (`DO UPDATE SET col = EXCLUDED.col`) y devuelve la fila persistida
+- `action = "nothing"` → `async fn upsert(&self, dto: CreateUserRequest) -> Result<Option<User>, Error>` — mantiene la fila existente; `None` significa que ya existía una fila en conflicto
+
+**Validación en tiempo de compilación:**
+- las columnas de conflicto deben existir y tener garantía de unicidad (`#[id]`, `#[column(unique)]` o un `unique_index(...)` coincidente)
+- requiere `returning = "full"` (el valor por defecto)
+- `action = "update"` necesita al menos una columna actualizable fuera del conflicto
+
+Con `streams` habilitado, upsert publica una notificación `Created` por cada fila devuelta.
 
 ### `error` (opcional)
 
