@@ -426,6 +426,32 @@ sqlx::query(Order::MIGRATION_UP).execute(&pool).await?;
 - El nombre declarado se verifica contra la constante `PG_TYPE` del enum en tiempo de compilación; una discrepancia rompe la compilación
 - El flag opcional `sqlx` de `ValueObject` genera impls `sqlx::Type` / `Encode` / `Decode`; omítelo si ya derivas `sqlx::Type`
 
+### `#[owner]`
+
+Alcance por propietario a nivel de fila. Marca la columna con el id del propietario; el repositorio obtiene métodos con alcance que nunca revelan si una fila existe para otro propietario y respetan `soft_delete`.
+
+```rust
+#[derive(Entity)]
+#[entity(table = "orders")]
+pub struct Order {
+    #[id]
+    pub id: Uuid,
+
+    #[owner]
+    pub user_id: Uuid,
+
+    #[field(create, update, response)]
+    pub note: String,
+}
+
+let mine = pool.list_by_owner(user_id, 20, 0).await?;
+let order = pool.find_by_id_scoped(id, user_id).await?;
+let updated = pool.update_scoped(id, user_id, patch).await?;
+let removed = pool.delete_scoped(id, user_id).await?;
+```
+
+Generado: `find_by_id_scoped`, `list_by_owner`, `update_scoped` (cuando hay campos update; `None` si la fila no es suya), `delete_scoped`. Como máximo un campo `#[owner]`; combinarlo con `#[id]` se rechaza en compilación.
+
 ### `#[filter]` / `#[filter(...)]`
 
 Genera campos de filtro de consulta. Ver [[Filtrado|Filtrado]] para detalles.

@@ -485,6 +485,32 @@ sqlx::query(Order::MIGRATION_UP).execute(&pool).await?;
 - The declared name is checked against the enum's `PG_TYPE` constant at compile time; a mismatch fails the build
 - The `ValueObject`'s opt-in `sqlx` flag emits `sqlx::Type` / `Encode` / `Decode` impls; omit it if you already derive `sqlx::Type`
 
+### `#[owner]`
+
+Row-level ownership scoping. Marks the column carrying the owning principal's id; the repository gains scoped methods that never reveal whether a row exists for another owner and respect `soft_delete`.
+
+```rust
+#[derive(Entity)]
+#[entity(table = "orders")]
+pub struct Order {
+    #[id]
+    pub id: Uuid,
+
+    #[owner]
+    pub user_id: Uuid,
+
+    #[field(create, update, response)]
+    pub note: String,
+}
+
+let mine = pool.list_by_owner(user_id, 20, 0).await?;
+let order = pool.find_by_id_scoped(id, user_id).await?;
+let updated = pool.update_scoped(id, user_id, patch).await?;
+let removed = pool.delete_scoped(id, user_id).await?;
+```
+
+Generated: `find_by_id_scoped`, `list_by_owner`, `update_scoped` (when update fields exist, returns `None` if the row isn't theirs), `delete_scoped`. At most one `#[owner]` field; combining with `#[id]` is rejected at compile time.
+
 ### `#[filter]` / `#[filter(...)]`
 
 Generate query filter fields. See [[Filtering]] for details.
