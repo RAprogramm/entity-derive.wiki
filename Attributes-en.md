@@ -695,3 +695,15 @@ pub struct Post {
 | Use multi-entity transactions | `transactions` on entity |
 | Define relationship | `#[belongs_to(Entity)]` or `#[has_many(Entity)]` |
 | Partial entity view | `#[projection(Name: fields)]` |
+
+### Update DTOs: PATCH semantics
+
+Generated updates are true partial patches: the UPDATE SET clause is built at runtime from the fields actually present, so omitted fields stay untouched. Nullable columns use double-`Option` (`None` = leave, `Some(None)` = SET NULL, `Some(Some(v))` = SET v) via `entity_core::serde_helpers::double_option`.
+
+```rust
+// {}                   → nothing changes
+// {"nickname": null}   → nickname = NULL
+// {"nickname": "neo"}  → nickname = 'neo'
+let patch: UpdateProfileRequest = serde_json::from_str(body)?;
+let profile = pool.update(id, patch).await?;
+```

@@ -635,3 +635,15 @@ pub struct Post {
 | Usar comandos de dominio | `commands` en entidad + `#[command(...)]` |
 | Definir relación | `#[belongs_to(Entity)]` o `#[has_many(Entity)]` |
 | Vista parcial de entidad | `#[projection(Name: fields)]` |
+
+### DTO de actualización: semántica PATCH
+
+Las actualizaciones generadas son parches parciales reales: la cláusula SET se construye en tiempo de ejecución con los campos realmente presentes; los omitidos no se tocan. Las columnas anulables usan doble `Option` (`None` = dejar, `Some(None)` = poner NULL, `Some(Some(v))` = poner v) mediante `entity_core::serde_helpers::double_option`.
+
+```rust
+// {}                   → nothing changes
+// {"nickname": null}   → nickname = NULL
+// {"nickname": "neo"}  → nickname = 'neo'
+let patch: UpdateProfileRequest = serde_json::from_str(body)?;
+let profile = pool.update(id, patch).await?;
+```
