@@ -381,3 +381,13 @@ impl AnalyticsEventRepository for PgPool {
 - [[Atributos|Atributos]] — Referencia completa de atributos
 - [[SQL Personalizado|SQL-Personalizado]] — Implementación de repositorio personalizado
 - [[Frameworks Web|Frameworks-Web]] — Integración con Axum/Actix
+
+## Operaciones masivas
+
+Cada repositorio incluye primitivas por lotes: `find_by_ids` (`WHERE id = ANY($1)`, un solo viaje), `create_many` atómico (una transacción; una fila fallida revierte todo el lote) y `delete_many` consciente del soft delete que devuelve el número de filas realmente afectadas. Con entrega de eventos (streams u outbox) se emiten eventos por fila dentro de la misma transacción.
+
+```rust
+let posts: Vec<Post> = pool.find_by_ids(ids).await?;
+let created: Vec<Post> = pool.create_many(dtos).await?;
+let removed: u64 = pool.delete_many(stale_ids).await?;
+```

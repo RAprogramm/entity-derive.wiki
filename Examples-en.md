@@ -375,3 +375,13 @@ impl AnalyticsEventRepository for PgPool {
     }
 }
 ```
+
+## Bulk Operations
+
+Every repository ships batch primitives: `find_by_ids` (`WHERE id = ANY($1)`, single round-trip), atomic `create_many` (one transaction, a failing row rolls back the whole batch) and soft-delete-aware `delete_many` returning the actually-affected count. With events delivery (streams or outbox) per-row events are emitted inside the same transaction.
+
+```rust
+let posts: Vec<Post> = pool.find_by_ids(ids).await?;
+let created: Vec<Post> = pool.create_many(dtos).await?;
+let removed: u64 = pool.delete_many(stale_ids).await?;
+```
