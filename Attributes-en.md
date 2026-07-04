@@ -737,3 +737,20 @@ pub struct Order {
 let patch = UpdateOrderRequest { note: Some("v2".into()), expected_version: order.version };
 let updated = pool.update(order.id, patch).await?;
 ```
+
+### `typed_constraints` (optional)
+
+The macro knows every constraint it creates. With this flag, generated write methods resolve violated constraint names (unique columns, `belongs_to` foreign keys, column checks, `unique_index` names) and surface `entity_core::ConstraintError { kind, constraint, field }` instead of a raw driver error. Requires a custom `error` type implementing `From<ConstraintError>`; without the flag nothing changes.
+
+```rust
+#[entity(table = "users", typed_constraints, error = "AppError")]
+pub struct User {
+    #[id] pub id: Uuid,
+    #[field(create, response)] #[column(unique)] pub email: String,
+}
+
+match pool.create(dto).await {
+    Err(AppError::Constraint(v)) if v.field == Some("email") => conflict_409(),
+    other => other?,
+}
+```

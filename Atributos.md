@@ -677,3 +677,20 @@ pub struct Order {
 let patch = UpdateOrderRequest { note: Some("v2".into()), expected_version: order.version };
 let updated = pool.update(order.id, patch).await?;
 ```
+
+### `typed_constraints` (opcional)
+
+La macro conoce cada constraint que crea. Con este flag, los métodos de escritura generados resuelven los nombres de constraints violados (columnas únicas, claves foráneas `belongs_to`, checks de columna, nombres de `unique_index`) y devuelven `entity_core::ConstraintError { kind, constraint, field }` en lugar de un error crudo del driver. Requiere un tipo `error` propio con `From<ConstraintError>`; sin el flag nada cambia.
+
+```rust
+#[entity(table = "users", typed_constraints, error = "AppError")]
+pub struct User {
+    #[id] pub id: Uuid,
+    #[field(create, response)] #[column(unique)] pub email: String,
+}
+
+match pool.create(dto).await {
+    Err(AppError::Constraint(v)) if v.field == Some("email") => conflict_409(),
+    other => other?,
+}
+```
