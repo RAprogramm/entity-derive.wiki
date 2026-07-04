@@ -150,6 +150,30 @@ Control what data is fetched back after INSERT/UPDATE. Default: `"full"`.
 #[entity(table = "events", returning = "id, created_at")]  // Custom columns
 ```
 
+### `events(outbox)` (optional)
+
+Durable event delivery via a transactional outbox. Plain `events` only generates the enum; with `streams`, NOTIFY is fire-and-forget. `events(outbox)` makes every generated write insert the serialized event into the `entity_outbox` table in the same transaction, and the `OutboxDrainer` runtime (entity-core, feature `outbox`) delivers rows with `FOR UPDATE SKIP LOCKED`, exponential backoff and parking after `max_attempts`. At-least-once — handlers must be idempotent. Composes with `streams`.
+
+```rust
+#[derive(Entity, Serialize, Deserialize)]
+#[entity(table = "orders", events(outbox), migrations)]
+pub struct Order { /* ... */ }
+
+sqlx::query(Order::MIGRATION_OUTBOX).execute(&pool).await?;
+
+struct Notifier;
+
+#[async_trait::async_trait]
+impl entity_core::outbox::OutboxHandler for Notifier {
+    type Error = anyhow::Error;
+    async fn handle(&self, row: &OutboxRow) -> Result<(), Self::Error> {
+        deliver(&row.entity, &row.payload).await
+    }
+}
+
+entity_core::outbox::OutboxDrainer::new(pool, Notifier).run().await;
+```
+
 ### `upsert(...)` (optional)
 
 Generate an `upsert` repository method backed by `INSERT ... ON CONFLICT`.

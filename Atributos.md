@@ -148,6 +148,30 @@ Controla qué datos se obtienen después de INSERT/UPDATE. Por defecto: `"full"`
 #[entity(table = "events", returning = "id, created_at")]  // Columnas personalizadas
 ```
 
+### `events(outbox)` (opcional)
+
+Entrega duradera de eventos mediante un outbox transaccional. `events` solo genera el enum; con `streams`, NOTIFY es fire-and-forget. `events(outbox)` hace que cada escritura generada inserte el evento serializado en la tabla `entity_outbox` dentro de la misma transacción, y el runtime `OutboxDrainer` (entity-core, feature `outbox`) entrega las filas con `FOR UPDATE SKIP LOCKED`, backoff exponencial y aparcamiento tras `max_attempts`. At-least-once — los handlers deben ser idempotentes. Se combina con `streams`.
+
+```rust
+#[derive(Entity, Serialize, Deserialize)]
+#[entity(table = "orders", events(outbox), migrations)]
+pub struct Order { /* ... */ }
+
+sqlx::query(Order::MIGRATION_OUTBOX).execute(&pool).await?;
+
+struct Notifier;
+
+#[async_trait::async_trait]
+impl entity_core::outbox::OutboxHandler for Notifier {
+    type Error = anyhow::Error;
+    async fn handle(&self, row: &OutboxRow) -> Result<(), Self::Error> {
+        deliver(&row.entity, &row.payload).await
+    }
+}
+
+entity_core::outbox::OutboxDrainer::new(pool, Notifier).run().await;
+```
+
 ### `upsert(...)` (opcional)
 
 Genera un método `upsert` del repositorio basado en `INSERT ... ON CONFLICT`.
