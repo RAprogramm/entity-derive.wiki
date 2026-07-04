@@ -371,6 +371,37 @@ pub password_hash: String,
 - Estructura `Row` (para lecturas de BD)
 - Estructura `Insertable` (para escrituras en BD)
 
+### `#[column(pg_enum = "...")]`
+
+Conecta un enum Postgres (`ValueObject`) a la generación de DDL.
+
+```rust
+#[derive(ValueObject, Debug, Clone, Serialize, Deserialize)]
+#[value_object(pg_type = "order_status", sqlx)]
+pub enum OrderStatus { Pending, Shipped, Delivered }
+
+#[derive(Entity)]
+#[entity(table = "orders", migrations)]
+pub struct Order {
+    #[id]
+    pub id: Uuid,
+
+    #[field(create, update, response)]
+    #[column(pg_enum = "order_status")]
+    pub status: OrderStatus,
+}
+
+for ddl in Order::MIGRATION_TYPES {
+    sqlx::query(ddl).execute(&pool).await?;
+}
+sqlx::query(Order::MIGRATION_UP).execute(&pool).await?;
+```
+
+- Define el tipo de columna en el DDL (de lo contrario los campos enum caen a TEXT)
+- Registra el DDL idempotente `PG_CREATE_TYPE` del enum en `{Entity}::MIGRATION_TYPES` — ejecútalos antes de `MIGRATION_UP`
+- El nombre declarado se verifica contra la constante `PG_TYPE` del enum en tiempo de compilación; una discrepancia rompe la compilación
+- El flag opcional `sqlx` de `ValueObject` genera impls `sqlx::Type` / `Encode` / `Decode`; omítelo si ya derivas `sqlx::Type`
+
 ### `#[filter]` / `#[filter(...)]`
 
 Genera campos de filtro de consulta. Ver [[Filtrado|Filtrado]] para detalles.
