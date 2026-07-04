@@ -402,3 +402,15 @@ let top: Vec<Post> = pool.query(query).await?;
 let page: Vec<Post> = pool.list_after(None, 20).await?;
 let next: Vec<Post> = pool.list_after(page.last().map(|p| p.id), 20).await?;
 ```
+
+## Búsqueda por trigramas
+
+`#[filter(search)]` en una columna de texto añade un filtro difuso de subcadena (`col ILIKE '%' || $n || '%'`, el término va ligado). Con `migrations`, el índice `gin_trgm_ops` correspondiente aterriza en `MIGRATION_UP` y `pg_trgm` se añade automáticamente a `MIGRATION_EXTENSIONS`. Verificación en compilación: el campo debe ser `String`.
+
+```rust
+#[field(create, update, response)]
+#[filter(search)]
+pub title: String,
+
+let hits = pool.query(ArticleQuery { title: Some("rust".into()), ..Default::default() }).await?;
+```

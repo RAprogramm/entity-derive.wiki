@@ -402,3 +402,15 @@ let top: Vec<Post> = pool.query(query).await?;
 let page: Vec<Post> = pool.list_after(None, 20).await?;
 let next: Vec<Post> = pool.list_after(page.last().map(|p| p.id), 20).await?;
 ```
+
+## Trigram Search
+
+`#[filter(search)]` on a text column adds a fuzzy substring filter (`col ILIKE '%' || $n || '%'`, the term is bound). With `migrations`, the matching `gin_trgm_ops` index lands in `MIGRATION_UP` and `pg_trgm` is added to `MIGRATION_EXTENSIONS` automatically. Compile-time check: the field must be a `String`.
+
+```rust
+#[field(create, update, response)]
+#[filter(search)]
+pub title: String,
+
+let hits = pool.query(ArticleQuery { title: Some("rust".into()), ..Default::default() }).await?;
+```
