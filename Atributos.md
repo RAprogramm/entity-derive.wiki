@@ -660,3 +660,20 @@ for ddl in Article::MIGRATION_EXTENSIONS { sqlx::query(ddl).execute(&pool).await
 sqlx::query(Article::MIGRATION_UP).execute(&pool).await?;
 for ddl in Article::MIGRATION_TRIGGERS { sqlx::query(ddl).execute(&pool).await?; }
 ```
+
+### `#[version]`
+
+Bloqueo optimista. Marca una columna entera (`i16`/`i32`/`i64`); el DTO de actualización gana un `expected_version` obligatorio, el UPDATE generado incrementa la columna y solo se aplica mientras la versión almacenada coincide — una escritura obsoleta falla con un error de conflicto en lugar de sobrescribir datos más recientes. El DDL usa `INTEGER NOT NULL DEFAULT 0`. Aplica a updates normales, con alcance y transaccionales.
+
+```rust
+#[derive(Entity)]
+#[entity(table = "orders", migrations)]
+pub struct Order {
+    #[id] pub id: Uuid,
+    #[field(create, update, response)] pub note: String,
+    #[version] #[field(response)] #[auto] pub version: i32,
+}
+
+let patch = UpdateOrderRequest { note: Some("v2".into()), expected_version: order.version };
+let updated = pool.update(order.id, patch).await?;
+```

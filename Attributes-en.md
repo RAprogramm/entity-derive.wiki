@@ -720,3 +720,20 @@ for ddl in Article::MIGRATION_EXTENSIONS { sqlx::query(ddl).execute(&pool).await
 sqlx::query(Article::MIGRATION_UP).execute(&pool).await?;
 for ddl in Article::MIGRATION_TRIGGERS { sqlx::query(ddl).execute(&pool).await?; }
 ```
+
+### `#[version]`
+
+Optimistic locking. Marks an integer column (`i16`/`i32`/`i64`); the Update DTO gains a required `expected_version`, the generated UPDATE bumps the column and only applies while the stored version still matches — a stale write fails with a conflict error instead of overwriting newer data. DDL defaults to `INTEGER NOT NULL DEFAULT 0`. Applies to plain, scoped and transactional updates.
+
+```rust
+#[derive(Entity)]
+#[entity(table = "orders", migrations)]
+pub struct Order {
+    #[id] pub id: Uuid,
+    #[field(create, update, response)] pub note: String,
+    #[version] #[field(response)] #[auto] pub version: i32,
+}
+
+let patch = UpdateOrderRequest { note: Some("v2".into()), expected_version: order.version };
+let updated = pool.update(order.id, patch).await?;
+```
