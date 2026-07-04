@@ -694,3 +694,20 @@ match pool.create(dto).await {
     other => other?,
 }
 ```
+
+### `#[embed(prefix = "...", fields(...))]`
+
+Aplana un value object en columnas escalares con prefijo. El DDL, la estructura Row, el SQL CRUD y los PATCH dinámicos operan sobre `price_amount_cents` / `price_currency`, mientras los DTO y la entidad llevan la estructura misma. La forma declarada se desestructura contra la estructura real en compilación — un campo renombrado, retipado, ausente o extra rompe la compilación. Padres `Option<T>` aún no soportados.
+
+```rust
+pub struct Money { pub amount_cents: i64, pub currency: String }
+
+#[derive(Entity)]
+#[entity(table = "products", migrations)]
+pub struct Product {
+    #[id] pub id: Uuid,
+    #[field(create, update, response)]
+    #[embed(prefix = "price_", fields(amount_cents: i64, currency: String))]
+    pub price: Money,
+}
+```

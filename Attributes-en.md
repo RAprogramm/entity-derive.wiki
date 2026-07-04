@@ -754,3 +754,20 @@ match pool.create(dto).await {
     other => other?,
 }
 ```
+
+### `#[embed(prefix = "...", fields(...))]`
+
+Flatten a value object to prefixed scalar columns. DDL, Row struct, CRUD SQL and dynamic PATCH updates operate on `price_amount_cents` / `price_currency`, while DTOs and the entity carry the struct itself. The declared shape is destructured against the real struct at compile time — a renamed, retyped, missing or extra field fails the build. `Option<T>` parents are not supported yet.
+
+```rust
+pub struct Money { pub amount_cents: i64, pub currency: String }
+
+#[derive(Entity)]
+#[entity(table = "products", migrations)]
+pub struct Product {
+    #[id] pub id: Uuid,
+    #[field(create, update, response)]
+    #[embed(prefix = "price_", fields(amount_cents: i64, currency: String))]
+    pub price: Money,
+}
+```
