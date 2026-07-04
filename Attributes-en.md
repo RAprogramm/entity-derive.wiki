@@ -707,3 +707,16 @@ Generated updates are true partial patches: the UPDATE SET clause is built at ru
 let patch: UpdateProfileRequest = serde_json::from_str(body)?;
 let profile = pool.update(id, patch).await?;
 ```
+
+### `migrations(...)` options
+
+Beyond the plain flag, `migrations` accepts DDL options: `touch_updated_at` (shared plpgsql function + per-table BEFORE UPDATE trigger keeping `updated_at` fresh; requires an `updated_at` field, checked at compile time), `audit` (`entity_audit_log` table + trigger recording `to_jsonb(OLD/NEW)` diffs) and `extensions = "pg_trgm, pgcrypto"` (idempotent `CREATE EXTENSION`). New constants: `MIGRATION_TRIGGERS` (run after `MIGRATION_UP`) and `MIGRATION_EXTENSIONS` (run before).
+
+```rust
+#[entity(table = "articles", migrations(touch_updated_at, audit, extensions = "pg_trgm"))]
+pub struct Article { /* ... */ }
+
+for ddl in Article::MIGRATION_EXTENSIONS { sqlx::query(ddl).execute(&pool).await?; }
+sqlx::query(Article::MIGRATION_UP).execute(&pool).await?;
+for ddl in Article::MIGRATION_TRIGGERS { sqlx::query(ddl).execute(&pool).await?; }
+```
